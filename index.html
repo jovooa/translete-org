@@ -1,0 +1,2811 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjimon AI — Matn, Rasm va PDF Tarjimoni</title>
+    <meta name="description"
+        content="O'zbek (Lotin va Kirill), Rus, Ingliz va Turk tillarida tezkor tarjima. URL, rasmli PDF, skrinshot va komikslarni Gemini AI yordamida tarjima qiling.">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-indigo': '#4F46E5',
+                        'brand-cyan': '#06B6D4',
+                        'brand-violet': '#7C3AED',
+                        'success': '#10B981',
+                        'warning': '#F59E0B',
+                        'light-primary': '#3525CD',
+                        'light-on-primary': '#FFFFFF',
+                        'light-primary-container': '#4F46E5',
+                        'light-on-primary-container': '#DAD7FF',
+                        'light-secondary': '#00687A',
+                        'light-on-secondary': '#FFFFFF',
+                        'light-secondary-container': '#57DFFE',
+                        'light-on-secondary-container': '#006172',
+                        'light-tertiary': '#5C00CA',
+                        'light-on-tertiary': '#FFFFFF',
+                        'light-error': '#BA1A1A',
+                        'light-on-error': '#FFFFFF',
+                        'light-error-container': '#FFDAD6',
+                        'light-on-error-container': '#93000A',
+                        'light-background': '#F8FAFC',
+                        'light-on-background': '#161B2B',
+                        'light-surface': '#F8FAFC',
+                        'light-surface-bright': '#FFFFFF',
+                        'light-surface-container-lowest': '#FFFFFF',
+                        'light-surface-container-low': '#F3F3FF',
+                        'light-surface-container': '#EBEDFF',
+                        'light-surface-container-high': '#E3E7FE',
+                        'light-surface-container-highest': '#DEE1F9',
+                        'light-on-surface': '#161B2B',
+                        'light-on-surface-variant': '#464555',
+                        'light-outline': '#777587',
+                        'light-outline-variant': '#C7C4D8',
+                        'light-inverse-surface': '#2B3041',
+                        'light-inverse-on-surface': '#EFF0FF',
+                        'dark-primary': '#C3C0FF',
+                        'dark-on-primary': '#1D00A5',
+                        'dark-secondary': '#4CD7F6',
+                        'dark-secondary-container': '#03B5D3',
+                        'dark-tertiary': '#D2BBFF',
+                        'dark-error': '#FFB4AB',
+                        'dark-background': '#0B1020',
+                        'dark-on-background': '#DEE1F9',
+                        'dark-surface': '#0E1323',
+                        'dark-surface-container-lowest': '#080D1D',
+                        'dark-surface-container-low': '#161B2B',
+                        'dark-surface-container': '#1A1F30',
+                        'dark-surface-container-high': '#25293A',
+                        'dark-surface-container-highest': '#2F3446',
+                        'dark-on-surface': '#DEE1F9',
+                        'dark-on-surface-variant': '#C7C4D8',
+                        'dark-outline': '#918FA1',
+                        'dark-outline-variant': '#464555',
+                        'dark-inverse-surface': '#DEE1F9',
+                        'dark-inverse-on-surface': '#2B3041',
+                    },
+                    borderRadius: {
+                        'sm': '6px',
+                        'DEFAULT': '12px',
+                        'md': '16px',
+                        'lg': '20px',
+                        'xl': '24px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section': '56px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Inter"', 'sans-serif'],
+                        'headline': ['"Inter"', 'sans-serif'],
+                        'title': ['"Inter"', 'sans-serif'],
+                        'body': ['"Geist"', 'sans-serif'],
+                        'label': ['"Inter"', 'sans-serif'],
+                        'mono': ['"Geist Mono"', 'monospace'],
+                        'comic': ['"Comic Neue"', 'cursive', 'sans-serif'],
+                    },
+                    fontSize: {
+                        'display-lg': ['46px', { lineHeight: '54px', letterSpacing: '-0.8px', fontWeight: '700' }],
+                        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+                        'title-lg': ['19px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+                        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+                        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+                        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+                        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+                        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+                    },
+                },
+            },
+        };
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,700;1,700&family=Geist+Mono:wght@500&family=Geist:wght@400;500;600&family=Inter:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        /* Before & After decorative accents */
+        .hero-badge {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-badge::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            padding: 1px;
+            background: linear-gradient(90deg, #4F46E5, #06B6D4, #7C3AED);
+            --webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .section-heading {
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-heading::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 56px;
+            height: 3px;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, #4F46E5, #06B6D4);
+            transition: width 0.35s ease;
+        }
+
+        .section-heading:hover::after {
+            width: 100%;
+        }
+
+        /* Nav link animated underline using ::after */
+        .nav-link-fx {
+            position: relative;
+            padding-bottom: 2px;
+        }
+
+        .nav-link-fx::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 0;
+            height: 2px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, #4F46E5, #06B6D4);
+            transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .nav-link-fx:hover::after {
+            width: 100%;
+        }
+
+        /* Button Hover Effects with ::before & ::after */
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.22s ease, box-shadow 0.25s ease;
+        }
+
+        .btn-shimmer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 70%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.55s ease;
+            pointer-events: none;
+        }
+
+        .btn-shimmer:hover::before {
+            left: 140%;
+        }
+
+        .btn-shimmer:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px -6px rgba(79, 70, 229, 0.45);
+        }
+
+        .btn-shimmer:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .btn-glow-outline {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease, border-color 0.25s ease, background-color 0.25s ease;
+        }
+
+        .btn-glow-outline::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(circle at center, rgba(79, 70, 229, 0.14), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            pointer-events: none;
+        }
+
+        .btn-glow-outline:hover::after {
+            opacity: 1;
+        }
+
+        .btn-glow-outline:hover {
+            transform: translateY(-1px);
+        }
+
+        .card-hover-fx {
+            position: relative;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+
+        .card-hover-fx::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 16px;
+            right: 16px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #4F46E5, #06B6D4, transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card-hover-fx:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 34px -12px rgba(79, 70, 229, 0.22);
+        }
+
+        .card-hover-fx:hover::before {
+            opacity: 1;
+        }
+
+        /* PDF Page Navigation Arrows (< >) */
+        .pdf-nav-arrow {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .pdf-nav-arrow::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(79, 70, 229, 0.15), rgba(6, 182, 212, 0.15));
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .pdf-nav-arrow:not(:disabled):hover::before {
+            opacity: 1;
+        }
+
+        .pdf-nav-arrow:not(:disabled):hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 16px -4px rgba(79, 70, 229, 0.35);
+        }
+
+        .pdf-nav-arrow:not(:disabled):active {
+            transform: scale(0.95);
+        }
+
+        .translator-focus-ring {
+            position: relative;
+        }
+
+        .translator-focus-ring:focus-within {
+            box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.35), 0 18px 42px -12px rgba(6, 182, 212, 0.22);
+        }
+
+        @keyframes scanBeam {
+            0% {
+                top: 0%;
+                opacity: 0.9;
+            }
+
+            50% {
+                top: 94%;
+                opacity: 1;
+            }
+
+            100% {
+                top: 0%;
+                opacity: 0.9;
+            }
+        }
+
+        .scan-laser {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #06B6D4 0%, #4F46E5 50%, #7C3AED 100%);
+            box-shadow: 0 0 18px 4px rgba(6, 182, 212, 0.65);
+            animation: scanBeam 2.2s ease-in-out infinite;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        .ocr-img-wrapper {
+            position: relative;
+            display: inline-block;
+            max-width: 100%;
+            line-height: 0;
+            transition: transform 0.25s ease;
+            transform-origin: center center;
+        }
+
+        .ocr-img-wrapper img,
+        .ocr-img-wrapper canvas {
+            max-height: 520px;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+            display: block;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body
+    class="min-h-screen bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-brand-indigo/20">
+
+    <!-- Sticky Top Navbar -->
+    <header
+        class="sticky top-0 z-40 border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50 bg-light-surface-bright/85 dark:bg-dark-surface/85 backdrop-blur-md">
+        <div
+            class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-sm">
+            <a href="#top"
+                class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-indigo rounded-full pr-2 group">
+                <span
+                    class="w-9 h-9 rounded-md bg-gradient-to-br from-brand-indigo via-brand-violet to-brand-cyan flex items-center justify-center text-light-on-primary shadow-sm group-hover:rotate-6 transition-transform">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">translate</span>
+                </span>
+                <span
+                    class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tracking-tight whitespace-nowrap">Tarjimon
+                    AI</span>
+            </a>
+
+            <nav aria-label="Asosiy navigatsiya" class="hidden md:flex items-center gap-gutter-lg">
+                <a href="#translator" data-i18n="nav_translator"
+                    class="nav-link-fx font-label text-label-lg text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary transition-colors">Tarjimon</a>
+                <a href="#image-ocr" data-i18n="nav_image_ocr"
+                    class="nav-link-fx font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors">Rasm
+                    &amp; Komiks</a>
+                <a href="#pdf-translator" data-i18n="nav_pdf"
+                    class="nav-link-fx font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors">PDF
+                    Tarjimon</a>
+                <a href="#phrasebook-hub" data-i18n="nav_phrases"
+                    class="nav-link-fx font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors">Iboralar</a>
+                <button type="button" id="open-history-nav" data-i18n="nav_history"
+                    class="nav-link-fx font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors">Tarix</button>
+            </nav>
+
+            <div class="flex items-center gap-1.5 sm:gap-gutter-sm">
+                <div role="group" aria-label="Interfeys tili"
+                    class="inline-flex items-center p-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+                    <button type="button" data-ui-lang="uz"
+                        class="ui-lang-btn px-2 sm:px-2.5 py-1 rounded-full font-label text-label-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface shadow-sm transition-all">UZ</button>
+                    <button type="button" data-ui-lang="ru"
+                        class="ui-lang-btn px-2 sm:px-2.5 py-1 rounded-full font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-all">RU</button>
+                    <button type="button" data-ui-lang="en"
+                        class="ui-lang-btn px-2 sm:px-2.5 py-1 rounded-full font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-all">EN</button>
+                </div>
+
+
+                <button type="button" id="open-api-modal" aria-label="Gemini API sozlamalari" title="Gemini API"
+                    class="btn-glow-outline inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">key</span>
+                </button>
+
+                <button type="button" id="open-history-btn" aria-label="Tarjimalar tarixi va sevimlilar"
+                    class="btn-glow-outline relative inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">history</span>
+                    <span id="history-count-badge"
+                        class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-[20px] px-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">0</span>
+                </button>
+
+                <button type="button" id="theme-toggle" aria-label="Tungi va kunduzgi rejim"
+                    class="btn-glow-outline inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface">
+                    <span id="theme-icon" class="material-symbols-outlined text-[20px]"
+                        aria-hidden="true">dark_mode</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="top"
+        class="max-w-7xl mx-auto px-gutter-md md:px-page-margin pt-gutter-lg md:pt-gutter-xl pb-24 md:pb-section flex flex-col gap-section">
+
+        <!-- Short & Sleek Hero -->
+        <section class="text-center max-w-2xl mx-auto flex flex-col items-center gap-gutter-sm">
+            <div
+                class="hero-badge inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-light-surface-container-lowest/80 dark:bg-dark-surface-container/80">
+                <span class="w-2 h-2 rounded-full bg-success animate-pulse" aria-hidden="true"></span>
+                <span data-i18n="hero_pill"
+                    class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Gemini
+                    AI ·
+                    Matn · Rasm · PDF</span>
+            </div>
+            <h1 data-i18n="hero_title"
+                class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface tracking-tight">
+                Chegarasiz <span
+                    class="bg-gradient-to-r from-brand-indigo via-brand-violet to-brand-cyan bg-clip-text text-transparent">tezkor
+                    tarjima</span>
+            </h1>
+            <p data-i18n="hero_subtitle"
+                class="font-body text-body-md sm:text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-lg">
+                Matn, veb-havola, komiks va ko‘p sahifali PDF hujjatlarni bir zumda o‘zbek tiliga o‘giring.
+            </p>
+        </section>
+
+        <!-- 1. Main Text & URL Translator -->
+        <section id="translator" aria-label="Asosiy matn va URL tarjimoni" class="flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Tarjima uslubi">
+                    <span data-i18n="tone_label"
+                        class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mr-1">Uslub:</span>
+                    <button type="button" data-tone="standard"
+                        class="tone-btn btn-glow-outline min-h-[34px] px-3 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">Neytral</button>
+                    <button type="button" data-tone="formal"
+                        class="tone-btn btn-glow-outline min-h-[34px] px-3 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-sm">Rasmiy</button>
+                    <button type="button" data-tone="casual"
+                        class="tone-btn btn-glow-outline min-h-[34px] px-3 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-sm">Norasmiy</button>
+                    <button type="button" data-tone="scientific"
+                        class="tone-btn btn-glow-outline min-h-[34px] px-3 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-sm">Ilmiy</button>
+                    <button type="button" data-tone="literary"
+                        class="tone-btn btn-glow-outline min-h-[34px] px-3 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-sm">Badiiy</button>
+                </div>
+
+                <button type="button" id="quick-latin-cyrillic"
+                    class="btn-glow-outline inline-flex items-center gap-gutter-xs min-h-[34px] px-3.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:border-brand-indigo">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">sync_alt</span>
+                    <span data-i18n="btn_translit">Lotin ⇄ Kirill</span>
+                </button>
+            </div>
+
+
+            <!-- Quick Web/Article URL Bar -->
+            <div
+                class="rounded-xl bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-low/90 border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-3 sm:px-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shadow-sm">
+                <div
+                    class="flex items-center gap-2 text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">
+                    <span class="material-symbols-outlined text-[20px] text-brand-indigo dark:text-dark-primary"
+                        aria-hidden="true">link</span>
+                    <span class="font-label text-label-sm">URL tarjima:</span>
+                </div>
+                <input id="web-url-input" type="url"
+                    placeholder="https://example.com/maqola yoki rasm havolasini kiriting..."
+                    class="min-h-[40px] flex-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 px-4 text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-brand-indigo focus:ring-2 focus:ring-brand-indigo/25">
+                <button type="button" id="translate-url-btn"
+                    class="btn-shimmer inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:bg-light-primary hover:text-light-on-primary shrink-0">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">language</span>
+                    <span>Havolani tarjima qilish</span>
+                </button>
+            </div>
+
+            <div
+                class="translator-focus-ring rounded-xl bg-light-surface-container-lowest/90 dark:bg-dark-surface-container-low/90 backdrop-blur-md border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shadow-xl overflow-hidden">
+                <!-- Language Bar -->
+                <div
+                    class="grid grid-cols-[1fr_auto_1fr] items-center gap-gutter-sm p-3 sm:p-gutter-md border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40 bg-light-surface-container-low/60 dark:bg-dark-surface-container/60">
+                    <div class="relative">
+                        <select id="source-lang" aria-label="Manba tili"
+                            class="w-full min-h-[42px] rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant/60 dark:border-dark-outline-variant/60 px-3 sm:px-4 pr-8 font-label text-label-sm sm:text-label-lg text-light-on-surface dark:text-dark-on-surface focus:border-brand-indigo focus:ring-2 focus:ring-brand-indigo/25">
+                            <option value="auto" selected>✨ Avto-aniqlash</option>
+                            <option value="en">EN · Inglizcha</option>
+                            <option value="ru">RU · Ruscha</option>
+                            <option value="uz-latn">UZ · O‘zbek (Lotin)</option>
+                            <option value="uz-cyrl">ЎЗ · Ўзбек (Кирилл)</option>
+                            <option value="tr">TR · Turkcha</option>
+                            <option value="kk">KK · Qozoqcha</option>
+                            <option value="de">DE · Nemischa</option>
+                        </select>
+                    </div>
+
+                    <button type="button" id="swap-langs-btn" aria-label="Tillarni almashtirish (Ctrl+Shift+S)"
+                        title="Ctrl+Shift+S"
+                        class="btn-glow-outline inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:border-brand-indigo hover:text-brand-indigo transition-transform duration-300">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">swap_horiz</span>
+                    </button>
+
+                    <div class="relative">
+                        <select id="target-lang" aria-label="Tarjima tili"
+                            class="w-full min-h-[42px] rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant/60 dark:border-dark-outline-variant/60 px-3 sm:px-4 pr-8 font-label text-label-sm sm:text-label-lg text-light-on-surface dark:text-dark-on-surface focus:border-brand-indigo focus:ring-2 focus:ring-brand-indigo/25">
+                            <option value="uz-latn" selected>UZ · O‘zbek (Lotin)</option>
+                            <option value="uz-cyrl">ЎЗ · Ўзбек (Кирилл)</option>
+                            <option value="en">EN · Inglizcha</option>
+                            <option value="ru">RU · Ruscha</option>
+                            <option value="tr">TR · Turkcha</option>
+                            <option value="kk">KK · Qozoqcha</option>
+                            <option value="de">DE · Nemischa</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Two Panels -->
+                <div
+                    class="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-light-outline-variant/40 dark:divide-dark-outline-variant/40">
+                    <!-- Source -->
+                    <div class="p-gutter-md sm:p-gutter-lg flex flex-col justify-between gap-gutter-md min-h-[240px]">
+                        <div class="flex items-center justify-between gap-gutter-sm">
+                            <span id="detected-badge"
+                                class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                                <span class="w-1.5 h-1.5 rounded-full bg-brand-cyan" aria-hidden="true"></span>
+                                <span id="detected-lang-text">Aniqlangan til: —</span>
+                            </span>
+                            <div class="flex items-center gap-1">
+                                <button type="button" id="paste-btn"
+                                    class="btn-glow-outline inline-flex items-center gap-1 min-h-[34px] px-2.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-sm">
+                                    <span class="material-symbols-outlined text-[16px]"
+                                        aria-hidden="true">content_paste</span>
+                                    <span data-i18n="btn_paste">Joylashtirish</span>
+                                </button>
+                                <button type="button" id="clear-btn" aria-label="Matnni tozalash"
+                                    class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors">
+                                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <textarea id="source-input" rows="5" maxlength="5000"
+                            aria-label="Tarjima qilinadigan matn yoki URL"
+                            placeholder="Matn, https://... havola kiriting yoki mikrofon orqali gapiring..."
+                            class="w-full resize-none border-0 bg-transparent p-0 font-body text-body-lg text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/60 dark:placeholder:text-dark-on-surface-variant/60 focus:ring-0 leading-relaxed">Artificial intelligence is transforming education across Central Asia, making knowledge accessible in every language.</textarea>
+
+                        <div
+                            class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30">
+                            <div class="flex items-center gap-1">
+                                <button type="button" id="mic-btn" aria-label="Ovozli kiritish"
+                                    class="btn-glow-outline inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-brand-indigo">
+                                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mic</span>
+                                </button>
+                                <button type="button" id="tts-source-btn" aria-label="Asl matnni tinglash"
+                                    class="btn-glow-outline inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-brand-indigo">
+                                    <span class="material-symbols-outlined text-[20px]"
+                                        aria-hidden="true">volume_up</span>
+                                </button>
+                            </div>
+
+                            <div class="flex items-center gap-gutter-md">
+                                <span id="char-counter"
+                                    class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">0
+                                    / 5,000</span>
+                                <button type="button" id="translate-btn"
+                                    class="btn-shimmer inline-flex items-center justify-center gap-gutter-xs min-h-[42px] px-5 rounded-full bg-gradient-to-r from-brand-indigo to-brand-violet text-white font-label text-label-lg shadow-sm">
+                                    <span data-i18n="btn_translate">Tarjima qilish</span>
+                                    <span class="material-symbols-outlined text-[18px]"
+                                        aria-hidden="true">arrow_forward</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Target -->
+                    <div
+                        class="p-gutter-md sm:p-gutter-lg bg-light-surface-container-low/40 dark:bg-dark-surface-container/30 flex flex-col justify-between gap-gutter-md min-h-[240px]">
+                        <div class="flex items-center justify-between gap-gutter-sm">
+                            <span
+                                class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tarjima
+                                natijasi</span>
+                            <span
+                                class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Ctrl
+                                + Enter</span>
+                        </div>
+
+                        <div id="translation-skeleton" hidden class="flex flex-col gap-3 py-2" aria-hidden="true">
+                            <div
+                                class="h-5 w-4/5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high animate-pulse">
+                            </div>
+                            <div
+                                class="h-5 w-3/5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high animate-pulse">
+                            </div>
+                            <div
+                                class="h-5 w-2/3 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high animate-pulse">
+                            </div>
+                        </div>
+
+                        <div id="target-output"
+                            class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface leading-normal whitespace-pre-wrap">
+                            Tarjima natijasi shu yerda ko‘rinadi.</div>
+
+                        <div
+                            class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30">
+                            <div class="flex items-center gap-1">
+                                <button type="button" id="copy-btn" aria-label="Tarjimadan nusxa olish"
+                                    class="btn-glow-outline inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-brand-indigo">
+                                    <span class="material-symbols-outlined text-[20px]"
+                                        aria-hidden="true">content_copy</span>
+                                </button>
+                                <button type="button" id="tts-target-btn" aria-label="Tarjimani tinglash"
+                                    class="btn-glow-outline inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-brand-indigo">
+                                    <span class="material-symbols-outlined text-[20px]"
+                                        aria-hidden="true">volume_up</span>
+                                </button>
+                                <button type="button" id="share-btn" aria-label="Tarjimani ulashish"
+                                    class="btn-glow-outline inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-brand-indigo">
+                                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">share</span>
+                                </button>
+                                <button type="button" id="favorite-btn" aria-label="Sevimlilarga saqlash"
+                                    class="btn-glow-outline inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-warning">
+                                    <span id="favorite-icon" class="material-symbols-outlined text-[20px]"
+                                        aria-hidden="true">star</span>
+                                </button>
+                            </div>
+                            <span id="model-label"
+                                class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Gemini
+                                AI</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. IMAGE & COMIC OCR SECTION (Separate) -->
+        <section id="image-ocr" aria-label="Rasm va komiks tarjimoni" class="flex flex-col gap-gutter-lg">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+                <div>
+                    <span
+                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container/40 dark:bg-dark-secondary-container/25 text-light-on-secondary-container dark:text-dark-secondary font-label text-label-sm mb-2">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">image_search</span>
+                        <span data-i18n="ocr_badge">Rasm &amp; Komiks OCR</span>
+                    </span>
+                    <h2 data-i18n="ocr_title"
+                        class="section-heading font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+                        Rasm va komikslarni ichida tarjima qiling
+                    </h2>
+                </div>
+                <p data-i18n="ocr_subtitle"
+                    class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-md">
+                    Rasm, skrinshot yoki manga sahifasini yuklang — matn pufakchalari o‘z o‘rnida o‘zbek tiliga
+                    o‘giriladi.
+                </p>
+            </div>
+
+            <!-- STATE 1: Image Upload & Visual Samples -->
+            <div id="ocr-upload-state"
+                class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-2 border-dashed border-light-outline-variant dark:border-dark-outline-variant hover:border-brand-indigo dark:hover:border-dark-primary p-gutter-lg sm:p-gutter-xl shadow-md transition-colors">
+                <div class="max-w-3xl mx-auto text-center flex flex-col items-center gap-gutter-md">
+                    <div
+                        class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-indigo/15 via-brand-violet/15 to-brand-cyan/15 flex items-center justify-center text-brand-indigo dark:text-dark-primary shadow-inner">
+                        <span class="material-symbols-outlined text-[34px]"
+                            aria-hidden="true">add_photo_alternate</span>
+                    </div>
+
+                    <div>
+                        <h3 data-i18n="dropzone_title"
+                            class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface mb-1">
+                            Komiks, menyu yoki rasmni shu yerga tashlang, yoki Ctrl + V bosing
+                        </h3>
+                        <p
+                            class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                            Formatlar: .JPG, .PNG, .WEBP (25 MB dan katta fayllar ham qo‘llab-quvvatlanadi — surib
+                            tashlang)
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+                        <label
+                            class="btn-shimmer inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-lg rounded-full bg-gradient-to-r from-brand-indigo to-brand-cyan text-white font-label text-label-lg cursor-pointer shadow-sm">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload</span>
+                            <span data-i18n="btn_choose_file">Rasm tanlash</span>
+                            <input id="file-upload-input" type="file" accept="image/*" class="sr-only">
+                        </label>
+
+                        <label
+                            class="btn-glow-outline inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg cursor-pointer">
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_camera</span>
+                            <span data-i18n="btn_camera">Kamera</span>
+                            <input id="camera-upload-input" type="file" accept="image/*" capture="environment"
+                                class="sr-only">
+                        </label>
+                    </div>
+
+                    <div
+                        class="w-full max-w-lg flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-xs mt-1">
+                        <input id="image-url-input" type="url" placeholder="https://... (rasm havolasini kiriting)"
+                            class="min-h-[42px] flex-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-4 text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-brand-indigo focus:ring-2 focus:ring-brand-indigo/25">
+                        <button type="button" id="load-url-btn"
+                            class="btn-shimmer min-h-[42px] px-5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:bg-light-primary hover:text-light-on-primary">Yuklash</button>
+                    </div>
+
+                    <!-- Samples with Real Visual Preview Thumbnails -->
+                    <div
+                        class="w-full pt-gutter-md border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+                        <p
+                            class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-gutter-md">
+                            Sinab ko‘rish uchun namunalardan birini bosing:
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+                            <!-- Sample 1: Restaurant Menu with Image -->
+                            <button type="button" data-sample="menu"
+                                class="sample-trigger card-hover-fx group flex flex-col overflow-hidden rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:border-brand-indigo text-left">
+                                <div class="relative w-full h-32 overflow-hidden bg-slate-900">
+                                    <img id="thumb-sample-menu" alt="Restoran menyusi namunasi"
+                                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                    <span
+                                        class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/65 backdrop-blur-sm text-white font-label text-label-sm">EN
+                                        → UZ</span>
+                                </div>
+                                <div class="p-3 flex items-center justify-between gap-2">
+                                    <div>
+                                        <div
+                                            class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">
+                                            Restoran
+                                            menyusi</div>
+                                        <div
+                                            class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                                            Taomnoma tarjimasi</div>
+                                    </div>
+                                    <span
+                                        class="material-symbols-outlined text-[20px] text-brand-indigo group-hover:translate-x-1 transition-transform"
+                                        aria-hidden="true">arrow_forward</span>
+                                </div>
+                            </button>
+
+                            <!-- Sample 2: Comic / Manga Page with Image -->
+                            <button type="button" data-sample="comic"
+                                class="sample-trigger card-hover-fx group flex flex-col overflow-hidden rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:border-brand-indigo text-left">
+                                <div class="relative w-full h-32 overflow-hidden bg-indigo-950">
+                                    <img id="thumb-sample-comic" alt="Komiks sahifasi namunasi"
+                                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                    <span
+                                        class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/65 backdrop-blur-sm text-white font-label text-label-sm">EN
+                                        → UZ</span>
+                                </div>
+                                <div class="p-3 flex items-center justify-between gap-2">
+                                    <div>
+                                        <div
+                                            class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">
+                                            Komiks
+                                            sahifasi</div>
+                                        <div
+                                            class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                                            Dialog pufakchalari</div>
+                                    </div>
+                                    <span
+                                        class="material-symbols-outlined text-[20px] text-brand-indigo group-hover:translate-x-1 transition-transform"
+                                        aria-hidden="true">arrow_forward</span>
+                                </div>
+                            </button>
+
+                            <!-- Sample 3: Scientific Book Page with Image -->
+                            <button type="button" data-sample="book"
+                                class="sample-trigger card-hover-fx group flex flex-col overflow-hidden rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 hover:border-brand-indigo text-left">
+                                <div class="relative w-full h-32 overflow-hidden bg-slate-100">
+                                    <img id="thumb-sample-book" alt="Ilmiy kitob sahifasi namunasi"
+                                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                    <span
+                                        class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/65 backdrop-blur-sm text-white font-label text-label-sm">EN
+                                        → UZ</span>
+                                </div>
+                                <div class="p-3 flex items-center justify-between gap-2">
+                                    <div>
+                                        <div
+                                            class="font-title text-label-lg text-light-on-surface dark:text-dark-on-surface">
+                                            Ilmiy kitob
+                                        </div>
+                                        <div
+                                            class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                                            Sxema va izohlar</div>
+                                    </div>
+                                    <span
+                                        class="material-symbols-outlined text-[20px] text-brand-indigo group-hover:translate-x-1 transition-transform"
+                                        aria-hidden="true">arrow_forward</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STATE 2: Image OCR Workspace -->
+            <div id="ocr-workspace-state" hidden
+                class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shadow-xl overflow-hidden">
+                <div
+                    class="flex flex-wrap items-center justify-between gap-gutter-sm p-gutter-md border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40 bg-light-surface-container-low/70 dark:bg-dark-surface-container/70">
+                    <div class="flex items-center gap-gutter-xs">
+                        <span
+                            class="px-3 py-1 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-sm sm:text-label-lg">Avto-aniqlash</span>
+                        <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant"
+                            aria-hidden="true">arrow_forward</span>
+                        <span
+                            class="px-3 py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm sm:text-label-lg">O‘zbekcha</span>
+                    </div>
+
+                    <div role="tablist" aria-label="Ko'rinish rejimi"
+                        class="inline-flex items-center p-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+                        <button type="button" role="tab" id="view-image-btn" aria-selected="true"
+                            class="min-h-[34px] px-3 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface font-label text-label-sm shadow-sm">Tarjima
+                            rasm</button>
+                        <button type="button" role="tab" id="view-overlay-btn" aria-selected="false"
+                            class="min-h-[34px] px-3 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">Bloklar</button>
+                        <button type="button" role="tab" id="view-text-btn" aria-selected="false"
+                            class="min-h-[34px] px-3 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">Matn</button>
+                    </div>
+
+                    <div class="flex items-center gap-gutter-xs">
+                        <button type="button" id="rescan-btn"
+                            class="btn-glow-outline inline-flex items-center gap-1 min-h-[38px] px-3 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+                            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">refresh</span>
+                            <span>Qayta</span>
+                        </button>
+                        <button type="button" id="reset-ocr-btn"
+                            class="btn-glow-outline inline-flex items-center gap-1 min-h-[38px] px-3 rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+                            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                            <span>Yangi rasm</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-light-outline-variant/40 dark:divide-dark-outline-variant/40">
+                    <!-- LEFT: Original Image -->
+                    <div class="p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-sm">
+                        <div class="flex items-center justify-between gap-2">
+                            <span id="ocr-source-label"
+                                class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Asl
+                                rasm</span>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button type="button" id="zoom-out-btn" aria-label="Kichiklashtirish"
+                                    class="w-8 h-8 rounded-full hover:bg-light-surface-container dark:hover:bg-dark-surface-container flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-[18px]"
+                                        aria-hidden="true">zoom_out</span>
+                                </button>
+                                <button type="button" id="zoom-in-btn" aria-label="Kattalashtirish"
+                                    class="w-8 h-8 rounded-full hover:bg-light-surface-container dark:hover:bg-dark-surface-container flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-[18px]"
+                                        aria-hidden="true">zoom_in</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div
+                            class="relative rounded-md overflow-auto bg-light-surface-container dark:bg-dark-surface-container-lowest border border-light-outline-variant/50 dark:border-dark-outline-variant/50 min-h-[340px] flex items-center justify-center p-4">
+                            <div id="ocr-scan-beam" class="scan-laser" hidden></div>
+                            <div id="ocr-zoom-wrapper" class="ocr-img-wrapper">
+                                <img id="ocr-preview-img" src="" alt="Yuklangan rasm">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: Translated Image / Blocks / Text -->
+                    <div
+                        class="p-gutter-md sm:p-gutter-lg bg-light-surface-container-low/40 dark:bg-dark-surface-container/30 flex flex-col justify-between gap-gutter-md">
+                        <div class="flex items-center justify-between">
+                            <span
+                                class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">O‘zbekcha
+                                natija</span>
+                            <span id="ocr-status-badge"
+                                class="px-2.5 py-0.5 rounded-full bg-success/15 text-success font-label text-label-sm">Tayyor</span>
+                        </div>
+
+                        <div id="ocr-translated-image-panel"
+                            class="relative rounded-md overflow-auto bg-light-surface-container dark:bg-dark-surface-container-lowest border border-light-outline-variant/50 dark:border-dark-outline-variant/50 min-h-[340px] flex items-center justify-center p-4">
+                            <div id="ocr-translated-zoom-wrapper" class="ocr-img-wrapper">
+                                <canvas id="ocr-translated-canvas"></canvas>
+                            </div>
+                        </div>
+
+                        <div id="ocr-overlay-panel" hidden
+                            class="relative rounded-md overflow-y-auto border border-light-outline-variant/50 dark:border-dark-outline-variant/50 bg-light-surface-container-lowest dark:bg-dark-surface-container min-h-[340px] max-h-[520px] p-gutter-md flex flex-col justify-start gap-gutter-sm">
+                            <div id="ocr-overlay-content" class="flex flex-col gap-gutter-sm"></div>
+                        </div>
+
+                        <div id="ocr-text-panel" hidden
+                            class="rounded-md overflow-y-auto border border-light-outline-variant/50 dark:border-dark-outline-variant/50 bg-light-surface-container-lowest dark:bg-dark-surface-container min-h-[340px] max-h-[520px] p-gutter-md font-body text-body-lg leading-normal text-light-on-surface dark:text-dark-on-surface whitespace-pre-wrap">
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-end gap-gutter-sm">
+                            <button type="button" id="copy-ocr-btn"
+                                class="btn-glow-outline inline-flex items-center gap-1.5 min-h-[42px] px-4 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">
+                                <span class="material-symbols-outlined text-[18px]"
+                                    aria-hidden="true">content_copy</span>
+                                <span>Matndan nusxa</span>
+                            </button>
+                            <button type="button" id="download-img-btn"
+                                class="btn-shimmer inline-flex items-center gap-1.5 min-h-[42px] px-4 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                                <span>Yuklab olish (.PNG)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. DEDICATED PDF TRANSLATOR SECTION (Separate with easy < > controls) -->
+        <section id="pdf-translator" aria-label="Maxsus PDF tarjimoni" class="flex flex-col gap-gutter-lg">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+                <div>
+                    <span
+                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-indigo/15 text-brand-indigo dark:text-dark-primary font-label text-label-sm mb-2">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">picture_as_pdf</span>
+                        <span data-i18n="pdf_badge">Alohida PDF Modul · Sahifama-sahifa</span>
+                    </span>
+                    <h2 data-i18n="pdf_title"
+                        class="section-heading font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+                        Rasmli va ko‘p sahifali PDF tarjimoni
+                    </h2>
+                </div>
+                <p data-i18n="pdf_subtitle"
+                    class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-md">
+                    Skanerlangan shartnoma, kitob yoki darslik PDF faylini yuklang va <strong>&lt; &gt;</strong>
+                    tugmalari orqali
+                    sahifalarni oson varaqlang.
+                </p>
+            </div>
+
+            <!-- PDF Upload State -->
+            <div id="pdf-upload-state"
+                class="rounded-xl bg-gradient-to-br from-light-surface-container-lowest via-light-surface-container-low/70 to-light-surface-container-lowest dark:from-dark-surface-container-low dark:via-dark-surface-container/60 dark:to-dark-surface-container-low border-2 border-dashed border-brand-indigo/40 dark:border-dark-primary/40 hover:border-brand-indigo p-gutter-lg sm:p-gutter-xl shadow-md transition-all">
+                <div class="max-w-2xl mx-auto text-center flex flex-col items-center gap-gutter-md">
+                    <div
+                        class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-indigo to-brand-violet text-white flex items-center justify-center shadow-lg">
+                        <span class="material-symbols-outlined text-[34px]" aria-hidden="true">picture_as_pdf</span>
+                    </div>
+                    <div>
+                        <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface mb-1">
+                            .PDF hujjatni bu yerga tashlang yoki tanlang
+                        </h3>
+                        <p
+                            class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                            Har bir sahifa yuqori aniqlikda ochiladi va o‘zbekchaga o‘giriladi (25 MB dan katta PDFlar
+                            ham qo‘llab-quvvatlanadi)
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+                        <label
+                            class="btn-shimmer inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-full bg-gradient-to-r from-brand-indigo via-brand-violet to-brand-cyan text-white font-label text-label-lg cursor-pointer shadow-md">
+                            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span>
+                            <span>PDF fayl yuklash</span>
+                            <input id="pdf-only-input" type="file" accept=".pdf,application/pdf" class="sr-only">
+                        </label>
+                        <button type="button" id="try-sample-pdf-btn"
+                            class="btn-glow-outline inline-flex items-center justify-center gap-2 min-h-[46px] px-5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">
+                            <span class="material-symbols-outlined text-[18px] text-brand-indigo"
+                                aria-hidden="true">visibility</span>
+                            <span>Namuna PDFni sinash</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PDF Workspace State -->
+            <div id="pdf-workspace-state" hidden
+                class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shadow-xl overflow-hidden">
+                <!-- PDF Top Control Bar with prominent < > Navigation -->
+                <div
+                    class="flex flex-wrap items-center justify-between gap-gutter-sm p-gutter-md border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40 bg-light-surface-container-low/80 dark:bg-dark-surface-container/80">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span
+                            class="material-symbols-outlined text-[22px] text-brand-indigo dark:text-dark-primary shrink-0"
+                            aria-hidden="true">description</span>
+                        <span id="pdf-file-title"
+                            class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate max-w-[180px] sm:max-w-xs">Hujjat.pdf</span>
+                    </div>
+
+                    <!-- Easy Left / Right (< >) Page Switcher -->
+                    <div
+                        class="flex items-center gap-2 bg-light-surface-container-lowest dark:bg-dark-surface-container-high px-2 py-1 rounded-full border border-light-outline-variant/60 dark:border-dark-outline-variant/60 shadow-sm">
+                        <button type="button" id="pdf-prev-arrow" aria-label="Oldingi sahifa" title="Oldingi sahifa (←)"
+                            class="pdf-nav-arrow w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-headline text-title-lg flex items-center justify-center disabled:opacity-35 disabled:cursor-not-allowed">
+                            &lt;
+                        </button>
+                        <div class="px-3 text-center min-w-[100px]">
+                            <div id="pdf-page-counter"
+                                class="font-mono text-label-lg font-semibold text-light-on-surface dark:text-dark-on-surface">
+                                1 / 1</div>
+                            <div
+                                class="font-label text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                                Sahifa
+                            </div>
+                        </div>
+                        <button type="button" id="pdf-next-arrow" aria-label="Keyingi sahifa" title="Keyingi sahifa (→)"
+                            class="pdf-nav-arrow w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-headline text-title-lg flex items-center justify-center disabled:opacity-35 disabled:cursor-not-allowed">
+                            &gt;
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-gutter-xs">
+                        <span id="pdf-status-badge"
+                            class="px-3 py-1 rounded-full bg-success/15 text-success font-label text-label-sm">Tayyor</span>
+                        <button type="button" id="pdf-reset-btn"
+                            class="btn-glow-outline inline-flex items-center gap-1 min-h-[38px] px-3.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+                            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">upload_file</span>
+                            <span>Boshqa PDF</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Side-by-Side PDF Page & Translation with Overlay < > Arrows -->
+                <div
+                    class="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-light-outline-variant/40 dark:divide-dark-outline-variant/40">
+                    <!-- Left: Original PDF Page -->
+                    <div class="p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-sm">
+                        <div class="flex items-center justify-between">
+                            <span
+                                class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Asl
+                                PDF sahifasi</span>
+                            <span
+                                class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Klaviatura:
+                                ← / →</span>
+                        </div>
+                        <div
+                            class="relative group rounded-lg overflow-hidden bg-light-surface-container dark:bg-dark-surface-container-lowest border border-light-outline-variant/50 dark:border-dark-outline-variant/50 min-h-[360px] flex items-center justify-center p-3">
+                            <div id="pdf-scan-beam" class="scan-laser" hidden></div>
+
+                            <!-- Quick Floating < > Controls on the viewer -->
+                            <button type="button" id="pdf-float-prev" aria-label="Oldingi sahifa"
+                                class="pdf-nav-arrow absolute left-3 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-light-surface-bright/90 dark:bg-dark-surface-container-highest/90 backdrop-blur-md border border-light-outline-variant/60 text-light-on-surface dark:text-dark-on-surface font-headline text-title-lg shadow-lg flex items-center justify-center disabled:opacity-30">
+                                &lt;
+                            </button>
+
+                            <img id="pdf-page-img" src="" alt="PDF sahifasi"
+                                class="max-h-[520px] w-auto max-w-full object-contain rounded shadow-sm">
+
+                            <button type="button" id="pdf-float-next" aria-label="Keyingi sahifa"
+                                class="pdf-nav-arrow absolute right-3 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-light-surface-bright/90 dark:bg-dark-surface-container-highest/90 backdrop-blur-md border border-light-outline-variant/60 text-light-on-surface dark:text-dark-on-surface font-headline text-title-lg shadow-lg flex items-center justify-center disabled:opacity-30">
+                                &gt;
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Translated PDF Page (Image & Text Toggle) -->
+                    <div
+                        class="p-gutter-md sm:p-gutter-lg bg-light-surface-container-low/40 dark:bg-dark-surface-container/30 flex flex-col justify-between gap-gutter-md">
+                        <div class="flex items-center justify-between gap-2">
+                            <span
+                                class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">O‘zbekcha
+                                tarjima</span>
+                            <div
+                                class="inline-flex items-center p-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/50">
+                                <button type="button" id="pdf-mode-canvas"
+                                    class="px-3 py-1 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface font-label text-label-sm shadow-sm">Sahifa
+                                    ko‘rinishi</button>
+                                <button type="button" id="pdf-mode-text"
+                                    class="px-3 py-1 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">Toza
+                                    matn</button>
+                            </div>
+                        </div>
+
+                        <div id="pdf-canvas-wrapper"
+                            class="relative rounded-lg overflow-auto bg-light-surface-container dark:bg-dark-surface-container-lowest border border-light-outline-variant/50 dark:border-dark-outline-variant/50 min-h-[360px] flex items-center justify-center p-3">
+                            <canvas id="pdf-translated-canvas"
+                                class="max-h-[520px] w-auto max-w-full object-contain rounded shadow-sm"></canvas>
+                        </div>
+
+                        <div id="pdf-text-wrapper" hidden
+                            class="rounded-lg overflow-y-auto bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 min-h-[360px] max-h-[520px] p-gutter-md font-body text-body-lg text-light-on-surface dark:text-dark-on-surface whitespace-pre-wrap">
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-end gap-gutter-sm">
+                            <button type="button" id="pdf-copy-btn"
+                                class="btn-glow-outline inline-flex items-center gap-1.5 min-h-[42px] px-4 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">
+                                <span class="material-symbols-outlined text-[18px]"
+                                    aria-hidden="true">content_copy</span>
+                                <span>Matnni nusxalash</span>
+                            </button>
+                            <button type="button" id="pdf-download-btn"
+                                class="btn-shimmer inline-flex items-center gap-1.5 min-h-[42px] px-4 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+                                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                                <span>Sahifani yuklash (.PNG)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. USEFUL NEW SECTION: Interactive Smart Phrasebook & Quick Templates -->
+        <section id="phrasebook-hub" aria-label="Foydali iboralar va tezkor andozalar"
+            class="flex flex-col gap-gutter-lg">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+                <div>
+                    <span
+                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success/15 text-success font-label text-label-sm mb-2">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span>
+                        <span>Amaliy yordamchi</span>
+                    </span>
+                    <h2
+                        class="section-heading font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+                        Tezkor iboralar va tayyor andozalar
+                    </h2>
+                </div>
+
+                <!-- Category Tabs -->
+                <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Iboralar toifasi">
+                    <button type="button" data-phrase-cat="daily"
+                        class="phrase-cat-btn btn-glow-outline min-h-[36px] px-3.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">Kundalik</button>
+                    <button type="button" data-phrase-cat="travel"
+                        class="phrase-cat-btn btn-glow-outline min-h-[36px] px-3.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">Sayohat</button>
+                    <button type="button" data-phrase-cat="it"
+                        class="phrase-cat-btn btn-glow-outline min-h-[36px] px-3.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">IT
+                        &amp; Dasturlash</button>
+                    <button type="button" data-phrase-cat="business"
+                        class="phrase-cat-btn btn-glow-outline min-h-[36px] px-3.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">Biznes
+                        xatlar</button>
+                </div>
+            </div>
+
+            <div id="phrase-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <footer
+        class="border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50 py-gutter-lg pb-24 md:pb-gutter-lg">
+        <div
+            class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">© 2026
+                Tarjimon
+                AI. Tezkor va aqlli tarjima platformasi.</p>
+            <div
+                class="flex items-center gap-gutter-md font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <a href="#translator" class="nav-link-fx hover:text-light-primary dark:hover:text-dark-primary">Matn</a>
+                <a href="#image-ocr" class="nav-link-fx hover:text-light-primary dark:hover:text-dark-primary">Rasm
+                    OCR</a>
+                <a href="#pdf-translator"
+                    class="nav-link-fx hover:text-light-primary dark:hover:text-dark-primary">PDF</a>
+                <a href="#phrasebook-hub"
+                    class="nav-link-fx hover:text-light-primary dark:hover:text-dark-primary">Iboralar</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Bar -->
+    <div
+        class="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-light-surface-bright/95 dark:bg-dark-surface/95 backdrop-blur-md px-3 py-2 flex items-center justify-around gap-2">
+        <a href="#translator"
+            class="flex-1 inline-flex items-center justify-center gap-1 min-h-[42px] rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">translate</span>
+            <span>Matn</span>
+        </a>
+        <a href="#image-ocr"
+            class="flex-1 inline-flex items-center justify-center gap-1 min-h-[42px] rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">image</span>
+            <span>Rasm</span>
+        </a>
+        <a href="#pdf-translator"
+            class="flex-1 inline-flex items-center justify-center gap-1 min-h-[42px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm shadow-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">picture_as_pdf</span>
+            <span>PDF</span>
+        </a>
+    </div>
+
+    <!-- History Drawer -->
+    <aside id="history-drawer" hidden aria-label="Tarjimalar tarixi"
+        class="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-l border-light-outline-variant dark:border-dark-outline-variant shadow-2xl flex flex-col">
+        <div
+            class="p-gutter-lg border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex items-center justify-between">
+            <h2 class="font-headline text-title-lg">Tarix va Sevimlilar</h2>
+            <button type="button" id="close-history-btn" aria-label="Yopish"
+                class="w-10 h-10 rounded-full hover:bg-light-surface-container dark:hover:bg-dark-surface-container flex items-center justify-center">
+                <span class="material-symbols-outlined" aria-hidden="true">close</span>
+            </button>
+        </div>
+        <div id="history-list" class="flex-1 overflow-y-auto p-gutter-md flex flex-col gap-gutter-sm"></div>
+        <div
+            class="p-gutter-md border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex justify-between items-center">
+            <button type="button" id="clear-history-btn"
+                class="font-label text-label-lg text-light-error dark:text-dark-error hover:underline">Tarixni
+                tozalash</button>
+            <span
+                class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Qurilmada
+                saqlanadi</span>
+        </div>
+    </aside>
+
+    <!-- API Modal -->
+    <div id="api-modal" hidden role="dialog" aria-modal="true" aria-labelledby="api-modal-title"
+        class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-gutter-md">
+        <div
+            class="w-full max-w-md rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-2xl flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+                <h2 id="api-modal-title" class="font-headline text-title-lg">Google Gemini API Sozlamasi</h2>
+                <button type="button" id="close-api-modal" aria-label="Yopish"
+                    class="w-10 h-10 rounded-full hover:bg-light-surface-container dark:hover:bg-dark-surface-container flex items-center justify-center">
+                    <span class="material-symbols-outlined" aria-hidden="true">close</span>
+                </button>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Jonli Gemini tarjimasi va rasm/PDF OCR uchun API kalitingizni kiriting. Kalit faqat shu qurilmada
+                saqlanadi.
+            </p>
+            <label class="flex flex-col gap-1">
+                <span class="font-label text-label-lg">Gemini API Key</span>
+                <input id="gemini-key-input" type="password" placeholder="AIzaSy... yoki AQ.Ab8..."
+                    class="min-h-[44px] rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-3 text-body-md">
+            </label>
+            <div class="flex justify-end gap-gutter-sm">
+                <button type="button" id="save-api-key-btn"
+                    class="btn-shimmer min-h-[44px] px-5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">Saqlash</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" hidden role="status" aria-live="polite"
+        class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-light-inverse-surface dark:bg-dark-inverse-surface text-light-inverse-on-surface dark:text-dark-inverse-on-surface font-label text-label-lg shadow-xl">
+        Nusxa olindi!
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const CONFIG = {
+                DEFAULT_API_KEY: '',
+                MODEL: 'gemini-3.5-flash-lite',
+                FALLBACK_MODELS: [
+                    'gemini-3.5-flash-lite',
+                    'gemini-3.5-flash',
+                    'gemini-2.5-flash',
+                    'gemini-2.0-flash',
+                    'gemini-1.5-flash'
+                ],
+                API_BASE: 'https://generativelanguage.googleapis.com/v1beta/models',
+            };
+
+            function safeGet(key, fallback) {
+                try {
+                    const val = localStorage.getItem(key);
+                    return val !== null ? val : fallback;
+                } catch (e) { return fallback; }
+            }
+            function safeSet(key, val) {
+                try { localStorage.setItem(key, val); } catch (e) { }
+            }
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            const toastEl = document.getElementById('toast');
+            let toastTimer = null;
+            function showToast(msg, type) {
+                toastEl.textContent = msg;
+                toastEl.hidden = false;
+                toastEl.classList.remove('bg-light-error', 'bg-success', 'bg-light-inverse-surface');
+                if (type === 'error') toastEl.classList.add('bg-light-error');
+                else if (type === 'success') toastEl.classList.add('bg-success');
+                else toastEl.classList.add('bg-light-inverse-surface');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2600);
+            }
+
+            function getApiKey() {
+                const saved = safeGet('tarjimon_gemini_key', '');
+                return (saved && saved.trim()) || '';
+            }
+
+            // ==== Dark Mode ====
+            const htmlEl = document.documentElement;
+            const themeToggle = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+            function applyTheme(mode) {
+                if (mode === 'dark') {
+                    htmlEl.classList.add('dark');
+                    themeIcon.textContent = 'light_mode';
+                } else {
+                    htmlEl.classList.remove('dark');
+                    themeIcon.textContent = 'dark_mode';
+                }
+                safeSet('tarjimon_theme', mode);
+            }
+            applyTheme(safeGet('tarjimon_theme', 'light'));
+            themeToggle.addEventListener('click', () => {
+                applyTheme(htmlEl.classList.contains('dark') ? 'light' : 'dark');
+            });
+
+            // ==== i18n ====
+            const i18nDict = {
+                uz: {
+                    nav_translator: "Tarjimon",
+                    nav_image_ocr: "Rasm & Komiks",
+                    nav_pdf: "PDF Tarjimon",
+                    nav_phrases: "Iboralar",
+                    nav_history: "Tarix",
+                    hero_pill: "Gemini AI · Matn · Rasm · PDF",
+                    hero_title: "Chegarasiz tezkor tarjima",
+                    hero_subtitle: "Matn, veb-havola, komiks va ko‘p sahifali PDF hujjatlarni bir zumda o‘zbek tiliga o‘giring.",
+                    tone_label: "Uslub:",
+                    btn_translate: "Tarjima qilish",
+                    btn_paste: "Joylashtirish",
+                    btn_translit: "Lotin ⇄ Kirill",
+                    ocr_badge: "Rasm & Komiks OCR",
+                    ocr_title: "Rasm va komikslarni ichida tarjima qiling",
+                    ocr_subtitle: "Rasm, skrinshot yoki manga sahifasini yuklang — matn pufakchalari o‘z o‘rnida o‘zbek tiliga o‘giriladi.",
+                    dropzone_title: "Komiks, menyu yoki rasmni shu yerga tashlang, yoki Ctrl + V bosing",
+                    btn_choose_file: "Rasm tanlash",
+                    btn_camera: "Kamera",
+                    pdf_badge: "Alohida PDF Modul · Sahifama-sahifa",
+                    pdf_title: "Rasmli va ko‘p sahifali PDF tarjimoni",
+                    pdf_subtitle: "Skanerlangan shartnoma, kitob yoki darslik PDF faylini yuklang va < > tugmalari orqali sahifalarni oson varaqlang."
+                },
+                ru: {
+                    nav_translator: "Переводчик",
+                    nav_image_ocr: "Фото и Комиксы",
+                    nav_pdf: "PDF Переводчик",
+                    nav_phrases: "Фразы",
+                    nav_history: "История",
+                    hero_pill: "Gemini AI · Текст · Фото · PDF",
+                    hero_title: "Быстрый перевод без границ",
+                    hero_subtitle: "Мгновенно переводите текст, ссылки, комиксы и многостраничные PDF на узбекский язык.",
+                    tone_label: "Стиль:",
+                    btn_translate: "Перевести",
+                    btn_paste: "Вставить",
+                    btn_translit: "Латиница ⇄ Кириллица",
+                    ocr_badge: "OCR Фото и Комиксов",
+                    ocr_title: "Перевод текста прямо внутри изображений",
+                    ocr_subtitle: "Загрузите фото, скриншот или мангу — текст переведётся прямо на месте.",
+                    dropzone_title: "Перетащите комикс, меню или фото сюда, либо нажмите Ctrl + V",
+                    btn_choose_file: "Выбрать фото",
+                    btn_camera: "Камера",
+                    pdf_badge: "Отдельный PDF модуль · Постранично",
+                    pdf_title: "Переводчик сканов и многостраничных PDF",
+                    pdf_subtitle: "Загрузите PDF и легко листайте страницы с помощью кнопок < >."
+                },
+                en: {
+                    nav_translator: "Translator",
+                    nav_image_ocr: "Image & Comics",
+                    nav_pdf: "PDF Translator",
+                    nav_phrases: "Phrases",
+                    nav_history: "History",
+                    hero_pill: "Gemini AI · Text · Image · PDF",
+                    hero_title: "Instant translation without limits",
+                    hero_subtitle: "Translate text, web links, comics, and multi-page PDF documents into Uzbek in seconds.",
+                    tone_label: "Tone:",
+                    btn_translate: "Translate",
+                    btn_paste: "Paste",
+                    btn_translit: "Latin ⇄ Cyrillic",
+                    ocr_badge: "Image & Comic OCR",
+                    ocr_title: "In-place translation for images and comics",
+                    ocr_subtitle: "Upload an image, screenshot, or manga page — speech bubbles are translated right in place.",
+                    dropzone_title: "Drop a comic, menu, or image here, or press Ctrl + V",
+                    btn_choose_file: "Choose Image",
+                    btn_camera: "Camera",
+                    pdf_badge: "Dedicated PDF Module · Page by Page",
+                    pdf_title: "Scanned & Multi-page PDF Translator",
+                    pdf_subtitle: "Upload a PDF document and browse pages effortlessly using the < > controls."
+                }
+            };
+
+            document.querySelectorAll('.ui-lang-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const lang = btn.dataset.uiLang;
+                    document.querySelectorAll('.ui-lang-btn').forEach(b => {
+                        b.className = 'ui-lang-btn px-2 sm:px-2.5 py-1 rounded-full font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-all';
+                    });
+                    btn.className = 'ui-lang-btn px-2 sm:px-2.5 py-1 rounded-full font-label text-label-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface shadow-sm transition-all';
+                    const dict = i18nDict[lang] || i18nDict.uz;
+                    document.querySelectorAll('[data-i18n]').forEach(el => {
+                        const key = el.dataset.i18n;
+                        if (dict[key]) el.textContent = dict[key];
+                    });
+                });
+            });
+
+            // ==== Uzbek Latin <-> Cyrillic ====
+            function normalizeApostrophes(str) {
+                return str.replace(/[’ʻ`]/g, "'");
+            }
+
+            const latToCyrMap = [
+                ["O'", "Ў"], ["o'", "ў"], ["O‘", "Ў"], ["o‘", "ў"],
+                ["G'", "Ғ"], ["g'", "ғ"], ["G‘", "Ғ"], ["g‘", "ғ"],
+                ["SH", "Ш"], ["Sh", "Ш"], ["sh", "ш"],
+                ["CH", "Ч"], ["Ch", "Ч"], ["ch", "ч"],
+                ["YO", "Ё"], ["Yo", "Ё"], ["yo", "ё"],
+                ["YU", "Ю"], ["Yu", "Ю"], ["yu", "ю"],
+                ["YA", "Я"], ["Ya", "Я"], ["ya", "я"],
+                ["YE", "Е"], ["Ye", "Е"], ["ye", "е"],
+                ["TS", "Ц"], ["Ts", "Ц"], ["ts", "ц"],
+                ["NG", "НГ"], ["Ng", "Нг"], ["ng", "нг"],
+                ["A", "А"], ["a", "а"], ["B", "Б"], ["b", "б"], ["D", "Д"], ["d", "д"], ["E", "Э"], ["e", "е"],
+                ["F", "Ф"], ["f", "ф"], ["G", "Г"], ["g", "г"], ["H", "Ҳ"], ["h", "ҳ"], ["I", "И"], ["i", "и"],
+                ["J", "Ж"], ["j", "ж"], ["K", "К"], ["k", "к"], ["L", "Л"], ["l", "л"], ["M", "М"], ["m", "м"],
+                ["N", "Н"], ["n", "н"], ["O", "О"], ["o", "о"], ["P", "П"], ["p", "п"], ["Q", "Қ"], ["q", "қ"],
+                ["R", "Р"], ["r", "р"], ["S", "С"], ["s", "с"], ["T", "Т"], ["t", "т"], ["U", "У"], ["u", "у"],
+                ["V", "В"], ["v", "в"], ["X", "Х"], ["x", "х"], ["Y", "Й"], ["y", "й"], ["Z", "З"], ["z", "з"]
+            ];
+
+            function latinToCyrillic(str) {
+                let out = normalizeApostrophes(str);
+                for (const [lat, cyr] of latToCyrMap) {
+                    out = out.split(lat).join(cyr);
+                }
+                return out;
+            }
+
+            function cyrillicToLatin(str) {
+                const cyrMap = {
+                    "Ў": "O‘", "ў": "o‘", "Ғ": "G‘", "ғ": "g‘",
+                    "Ш": "Sh", "ш": "sh", "Ч": "Ch", "ч": "ch",
+                    "Ё": "Yo", "ё": "yo", "Ю": "Yu", "ю": "yu",
+                    "Я": "Ya", "я": "ya", "Ц": "Ts", "ц": "ts",
+                    "А": "A", "а": "a", "Б": "B", "б": "b", "В": "V", "в": "v",
+                    "Г": "G", "г": "g", "Д": "D", "д": "d", "Е": "E", "е": "e",
+                    "Ж": "J", "ж": "j", "З": "Z", "з": "z", "И": "I", "и": "i",
+                    "Й": "Y", "й": "y", "К": "K", "к": "k", "Қ": "Q", "қ": "q",
+                    "Л": "L", "л": "l", "М": "M", "м": "m", "Н": "N", "н": "n",
+                    "О": "O", "о": "o", "П": "P", "п": "p", "Р": "R", "р": "r",
+                    "С": "S", "с": "s", "Т": "T", "т": "t", "У": "U", "у": "u",
+                    "Ф": "F", "ф": "f", "Х": "X", "х": "x", "Ҳ": "H", "ҳ": "h",
+                    "Э": "E", "э": "e", "Ъ": "’", "ъ": "’", "Ь": "", "ь": ""
+                };
+                return str.split('').map(ch => Object.prototype.hasOwnProperty.call(cyrMap, ch) ? cyrMap[ch] : ch).join('');
+            }
+
+            // ==== Translator ====
+            const sourceInput = document.getElementById('source-input');
+            const webUrlInput = document.getElementById('web-url-input');
+            const targetOutput = document.getElementById('target-output');
+            const skeletonEl = document.getElementById('translation-skeleton');
+            const charCounter = document.getElementById('char-counter');
+            const sourceLang = document.getElementById('source-lang');
+            const targetLang = document.getElementById('target-lang');
+            const detectedText = document.getElementById('detected-lang-text');
+            const swapBtn = document.getElementById('swap-langs-btn');
+            const modelLabel = document.getElementById('model-label');
+            let currentTone = 'standard';
+            let swapAngle = 0;
+
+            document.querySelectorAll('.tone-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    currentTone = btn.dataset.tone;
+                    document.querySelectorAll('.tone-btn').forEach(b => {
+                        b.className = 'tone-btn btn-glow-outline min-h-[34px] px-3 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-sm';
+                    });
+                    btn.className = 'tone-btn btn-glow-outline min-h-[34px] px-3 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm';
+                    runTranslation();
+                });
+            });
+
+            function detectScriptLanguage(text) {
+                if (/[ўғқҳ]/i.test(text)) return "O‘zbekcha (Kirill)";
+                if (/[а-яё]/i.test(text)) return "Ruscha";
+                if (/[çğışöü]/i.test(text)) return "Turkcha";
+                if (/o['‘’ʻ`]|g['‘’ʻ`]/i.test(text)) return "O‘zbekcha (Lotin)";
+                if (/[a-z]/i.test(text)) return "Inglizcha";
+                return "Noma’lum";
+            }
+
+            function updateCounter() {
+                const len = sourceInput.value.length;
+                charCounter.textContent = len.toLocaleString() + " / 5,000";
+                sourceInput.style.height = 'auto';
+                sourceInput.style.height = Math.min(sourceInput.scrollHeight, 320) + 'px';
+            }
+
+            // ==== History ====
+            let historyItems = [];
+            try {
+                historyItems = JSON.parse(safeGet('tarjimon_history', '[]')) || [];
+            } catch (e) { historyItems = []; }
+
+            function renderHistory() {
+                const listEl = document.getElementById('history-list');
+                const badgeEl = document.getElementById('history-count-badge');
+                badgeEl.textContent = historyItems.length;
+                if (!historyItems.length) {
+                    listEl.innerHTML = '<p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-center py-8">Tarix bo‘sh. Tarjima qilingandan so‘ng shu yerda ko‘rinadi.</p>';
+                    return;
+                }
+                listEl.innerHTML = historyItems.map((item, idx) => `
+          <div class="p-3 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant/40 dark:border-dark-outline-variant/40 flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">#${idx + 1}</span>
+              <button type="button" class="fav-toggle" data-idx="${idx}" aria-label="Sevimli">
+                <span class="material-symbols-outlined text-[16px] ${item.fav ? 'text-warning' : 'text-light-outline'}" style="font-variation-settings: 'FILL' ${item.fav ? 1 : 0};">star</span>
+              </button>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">${escapeHtml(item.src)}</p>
+            <p class="font-body text-body-md text-light-primary dark:text-dark-primary">${escapeHtml(item.dst)}</p>
+          </div>
+        `).join('');
+                listEl.querySelectorAll('.fav-toggle').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const i = Number(btn.dataset.idx);
+                        if (historyItems[i]) {
+                            historyItems[i].fav = !historyItems[i].fav;
+                            safeSet('tarjimon_history', JSON.stringify(historyItems));
+                            renderHistory();
+                        }
+                    });
+                });
+            }
+            renderHistory();
+
+            function addHistory(src, dst, fav) {
+                historyItems.unshift({ src: src.slice(0, 120), dst: dst.slice(0, 120), fav: !!fav });
+                historyItems = historyItems.slice(0, 20);
+                safeSet('tarjimon_history', JSON.stringify(historyItems));
+                renderHistory();
+            }
+
+            // ==== Gemini call ====
+            async function callGemini(prompt, partsExtra) {
+                const apiKey = getApiKey();
+                if (!apiKey) throw new Error("API kaliti yo‘q. Sozlamalardan kiriting.");
+                const models = [CONFIG.MODEL, ...CONFIG.FALLBACK_MODELS].filter((v, i, a) => a.indexOf(v) === i);
+                let lastErr = null;
+
+                for (const model of models) {
+                    try {
+                        const url = `${CONFIG.API_BASE}/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+                        const parts = partsExtra ? [{ text: prompt }, ...partsExtra] : [{ text: prompt }];
+                        const resp = await fetch(url, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ contents: [{ parts }] })
+                        });
+                        if (!resp.ok) {
+                            const errText = await resp.text().catch(() => '');
+                            lastErr = new Error(`(${model}) ${resp.status}: ${errText.slice(0, 200)}`);
+                            if (resp.status === 404 || resp.status === 400) continue;
+                            throw lastErr;
+                        }
+                        const data = await resp.json();
+                        const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
+                        if (!text) {
+                            lastErr = new Error(`(${model}) bo‘sh javob`);
+                            continue;
+                        }
+                        if (modelLabel) modelLabel.textContent = model;
+                        return text;
+                    } catch (err) {
+                        lastErr = err;
+                    }
+                }
+                throw lastErr || new Error("Barcha modellar ishlamadi.");
+            }
+
+            async function fetchContentFromUrl(rawUrl) {
+                const cleanUrl = rawUrl.trim();
+                if (!/^https?:\/\//i.test(cleanUrl)) {
+                    throw new Error("Havola https:// yoki http:// bilan boshlanishi kerak.");
+                }
+                if (/\.(png|jpe?g|webp|gif|bmp)(\?.*)?$/i.test(cleanUrl)) {
+                    return { type: 'image', url: cleanUrl };
+                }
+                const readerUrl = 'https://r.jina.ai/' + cleanUrl;
+                const resp = await fetch(readerUrl);
+                if (!resp.ok) throw new Error("Sahifa matnini yuklab bo‘lmadi (" + resp.status + ").");
+                const pageText = await resp.text();
+                const trimmed = pageText.replace(/\n{3,}/g, '\n\n').trim().slice(0, 4800);
+                if (!trimmed) throw new Error("Sahifadan matn topilmadi.");
+                return { type: 'text', text: trimmed };
+            }
+
+            async function runTranslation(overrideInput) {
+                let rawText = (typeof overrideInput === 'string' ? overrideInput : sourceInput.value).trim();
+                if (!rawText) {
+                    skeletonEl.hidden = true;
+                    targetOutput.hidden = false;
+                    targetOutput.textContent = "Tarjima natijasi shu yerda ko‘rinadi.";
+                    detectedText.textContent = "Aniqlangan til: —";
+                    return;
+                }
+
+                targetOutput.hidden = true;
+                skeletonEl.hidden = false;
+
+                if (/^https?:\/\/\S+$/i.test(rawText)) {
+                    try {
+                        detectedText.textContent = "Havola yuklanmoqda...";
+                        const fetched = await fetchContentFromUrl(rawText);
+                        if (fetched.type === 'image') {
+                            skeletonEl.hidden = true;
+                            targetOutput.hidden = false;
+                            targetOutput.textContent = "Rasm havolasi Rasm OCR bo‘limiga yuborildi.";
+                            document.getElementById('image-url-input').value = fetched.url;
+                            document.getElementById('load-url-btn').click();
+                            document.getElementById('image-ocr').scrollIntoView({ behavior: 'smooth' });
+                            return;
+                        }
+                        rawText = fetched.text;
+                        sourceInput.value = rawText;
+                        updateCounter();
+                        showToast("Sahifa matni olindi, tarjima qilinmoqda...");
+                    } catch (urlErr) {
+                        skeletonEl.hidden = true;
+                        targetOutput.hidden = false;
+                        targetOutput.textContent = "⚠️ URL xatosi: " + (urlErr.message || String(urlErr));
+                        showToast("URL xatosi", 'error');
+                        return;
+                    }
+                }
+
+                detectedText.textContent = "Aniqlangan til: " + detectScriptLanguage(rawText);
+
+                let resultText = "";
+                let apiError = null;
+
+                try {
+                    const srcLabel = sourceLang.value === 'auto' ? 'auto-detect' : sourceLang.value;
+                    const toneMap = {
+                        standard: 'neutral',
+                        formal: 'formal',
+                        casual: 'casual',
+                        scientific: 'scientific/academic',
+                        literary: 'literary/artistic'
+                    };
+                    const prompt = `Translate the following text into ${targetLang.value} (source: ${srcLabel}) with a ${toneMap[currentTone] || 'neutral'} tone. Preserve meaning, formatting, and natural phrasing. Return ONLY the translation without explanations.\n\n${rawText}`;
+                    resultText = await callGemini(prompt);
+                } catch (err) {
+                    apiError = err.message || String(err);
+                }
+
+                if (!resultText && apiError) {
+                    if (targetLang.value === 'uz-cyrl' && /[a-z]/i.test(rawText)) {
+                        resultText = latinToCyrillic(rawText);
+                        showToast("Transliteratsiya ishlatildi");
+                    } else if (targetLang.value === 'uz-latn' && /[а-яёўғқҳ]/i.test(rawText)) {
+                        resultText = cyrillicToLatin(rawText);
+                        showToast("Transliteratsiya ishlatildi");
+                    } else {
+                        resultText = "⚠️ " + apiError;
+                        showToast("API xatosi", 'error');
+                    }
+                }
+
+                skeletonEl.hidden = true;
+                targetOutput.hidden = false;
+                targetOutput.textContent = resultText;
+
+                if (!apiError) {
+                    addHistory(rawText, resultText, false);
+                }
+            }
+
+            document.getElementById('translate-url-btn').addEventListener('click', () => {
+                const u = webUrlInput.value.trim();
+                if (!u) {
+                    showToast("Avval https://... havola kiriting", 'error');
+                    webUrlInput.focus();
+                    return;
+                }
+                runTranslation(u);
+            });
+
+            webUrlInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    document.getElementById('translate-url-btn').click();
+                }
+            });
+
+            let debounceTimer = null;
+            sourceInput.addEventListener('input', () => {
+                updateCounter();
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(runTranslation, 700);
+            });
+
+            targetLang.addEventListener('change', () => { if (sourceInput.value.trim()) runTranslation(); });
+            sourceLang.addEventListener('change', () => { if (sourceInput.value.trim()) runTranslation(); });
+            document.getElementById('translate-btn').addEventListener('click', () => runTranslation());
+
+            document.getElementById('quick-latin-cyrillic').addEventListener('click', () => {
+                const val = sourceInput.value;
+                if (!val.trim()) { showToast("Matn kiriting"); return; }
+                clearTimeout(debounceTimer);
+                skeletonEl.hidden = true;
+                targetOutput.hidden = false;
+                targetOutput.textContent = /[а-яёўғқҳ]/i.test(val) ? cyrillicToLatin(val) : latinToCyrillic(val);
+                showToast("Lotin ⇄ Kirill o‘girildi", 'success');
+            });
+
+            function swapLanguages() {
+                swapAngle += 180;
+                swapBtn.style.transform = `rotate(${swapAngle}deg)`;
+                if (sourceLang.value !== 'auto') {
+                    const existsInTarget = Array.from(targetLang.options).some(o => o.value === sourceLang.value);
+                    const existsInSource = Array.from(sourceLang.options).some(o => o.value === targetLang.value);
+                    if (existsInTarget && existsInSource) {
+                        const tmp = sourceLang.value;
+                        sourceLang.value = targetLang.value;
+                        targetLang.value = tmp;
+                    }
+                }
+                const srcVal = sourceInput.value;
+                const dstVal = targetOutput.textContent;
+                if (dstVal && !dstVal.startsWith('⚠️') && dstVal !== "Tarjima natijasi shu yerda ko‘rinadi.") {
+                    sourceInput.value = dstVal;
+                    targetOutput.textContent = srcVal || "Tarjima natijasi shu yerda ko‘rinadi.";
+                    updateCounter();
+                    if (sourceInput.value.trim()) runTranslation();
+                } else {
+                    showToast("Almashtirish uchun avval tarjima qiling");
+                }
+            }
+            swapBtn.addEventListener('click', swapLanguages);
+
+            document.getElementById('clear-btn').addEventListener('click', () => {
+                clearTimeout(debounceTimer);
+                sourceInput.value = '';
+                skeletonEl.hidden = true;
+                targetOutput.hidden = false;
+                targetOutput.textContent = "Tarjima natijasi shu yerda ko‘rinadi.";
+                detectedText.textContent = "Aniqlangan til: —";
+                updateCounter();
+            });
+
+            document.getElementById('paste-btn').addEventListener('click', async () => {
+                try {
+                    const clip = await navigator.clipboard.readText();
+                    sourceInput.value = clip;
+                    updateCounter();
+                    runTranslation();
+                } catch (e) {
+                    showToast("Ctrl + V orqali joylashtiring", 'error');
+                }
+            });
+
+            document.getElementById('copy-btn').addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(targetOutput.textContent);
+                    showToast("Nusxa olindi!", 'success');
+                } catch (e) {
+                    showToast("Nusxa olish imkonsiz", 'error');
+                }
+            });
+
+            document.getElementById('tts-target-btn').addEventListener('click', () => {
+                if ('speechSynthesis' in window) {
+                    const u = new SpeechSynthesisUtterance(targetOutput.textContent);
+                    u.lang = targetLang.value.startsWith('uz') ? 'uz-UZ' : targetLang.value === 'ru' ? 'ru-RU' : targetLang.value === 'tr' ? 'tr-TR' : 'en-US';
+                    window.speechSynthesis.speak(u);
+                } else {
+                    showToast("Brauzer ovozli o‘qishni qo‘llab-quvvatlamaydi", 'error');
+                }
+            });
+
+            document.getElementById('tts-source-btn').addEventListener('click', () => {
+                if ('speechSynthesis' in window && sourceInput.value.trim()) {
+                    const u = new SpeechSynthesisUtterance(sourceInput.value);
+                    u.lang = sourceLang.value === 'ru' ? 'ru-RU' : sourceLang.value === 'tr' ? 'tr-TR' : sourceLang.value.startsWith('uz') ? 'uz-UZ' : 'en-US';
+                    window.speechSynthesis.speak(u);
+                }
+            });
+
+            document.getElementById('mic-btn').addEventListener('click', () => {
+                const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+                if (!SR) { showToast("Mikrofon mavjud emas", 'error'); return; }
+                const rec = new SR();
+                rec.lang = sourceLang.value === 'ru' ? 'ru-RU' : sourceLang.value.startsWith('uz') ? 'uz-UZ' : 'en-US';
+                rec.onresult = (e) => {
+                    sourceInput.value = e.results[0][0].transcript;
+                    updateCounter();
+                    runTranslation();
+                };
+                rec.onerror = (e) => showToast("Mikrofon xatosi: " + e.error, 'error');
+                rec.start();
+                showToast("Gapiring...");
+            });
+
+            document.getElementById('favorite-btn').addEventListener('click', () => {
+                const icon = document.getElementById('favorite-icon');
+                const filled = icon.style.fontVariationSettings.includes('1');
+                icon.style.fontVariationSettings = `'FILL' ${filled ? 0 : 1}`;
+                const src = sourceInput.value.trim();
+                const dst = targetOutput.textContent.trim();
+                if (!filled && src && dst && !dst.startsWith('⚠️')) {
+                    addHistory(src, dst, true);
+                }
+                showToast(filled ? "Sevimlilardan olib tashlandi" : "Sevimlilarga saqlandi!", 'success');
+            });
+
+            document.getElementById('share-btn').addEventListener('click', async () => {
+                const text = targetOutput.textContent;
+                if (!text || text === "Tarjima natijasi shu yerda ko‘rinadi.") {
+                    showToast("Ulashish uchun tarjima qiling");
+                    return;
+                }
+                try {
+                    if (navigator.share) {
+                        await navigator.share({ title: 'Tarjimon AI', text });
+                    } else {
+                        await navigator.clipboard.writeText(text);
+                        showToast("Nusxa olindi!", 'success');
+                    }
+                } catch (e) { }
+            });
+
+            // ============================================================
+            // ==== SHARED CANVAS IN-PLACE IMAGE RENDERER ==================
+            // ============================================================
+            function sampleBubbleBackgroundColor(ctx, x, y, w, h, fallbackColor) {
+                try {
+                    const padX = Math.max(1, Math.floor(w * 0.05));
+                    const padY = Math.max(1, Math.floor(h * 0.05));
+                    const sx = Math.max(0, Math.floor(x + padX));
+                    const sy = Math.max(0, Math.floor(y + padY));
+                    const sw = Math.max(2, Math.floor(w - padX * 2));
+                    const sh = Math.max(2, Math.floor(h - padY * 2));
+                    const imgData = ctx.getImageData(sx, sy, sw, sh).data;
+                    const colorCounts = {};
+                    let maxCount = 0;
+                    let dominant = null;
+
+                    for (let py = 0; py < sh; py++) {
+                        for (let px = 0; px < sw; px++) {
+                            if (py > 3 && py < sh - 4 && px > 3 && px < sw - 4) continue;
+                            const idx = (py * sw + px) * 4;
+                            const r = Math.round(imgData[idx] / 16) * 16;
+                            const g = Math.round(imgData[idx + 1] / 16) * 16;
+                            const b = Math.round(imgData[idx + 2] / 16) * 16;
+                            const key = `${r},${g},${b}`;
+                            colorCounts[key] = (colorCounts[key] || 0) + 1;
+                            if (colorCounts[key] > maxCount) {
+                                maxCount = colorCounts[key];
+                                dominant = [imgData[idx], imgData[idx + 1], imgData[idx + 2]];
+                            }
+                        }
+                    }
+                    if (dominant) {
+                        const hex = `rgb(${dominant[0]}, ${dominant[1]}, ${dominant[2]})`;
+                        const brightness = (dominant[0] * 299 + dominant[1] * 587 + dominant[2] * 114) / 1000;
+                        return { bg: hex, isDark: brightness < 128 };
+                    }
+                } catch (e) { }
+                const isDarkFallback = fallbackColor && /^#(0|1|2|3|4)/.test(fallbackColor.toLowerCase());
+                return { bg: fallbackColor || '#ffffff', isDark: !!isDarkFallback };
+            }
+
+            function wrapTextToFit(ctx, text, maxWidth, maxHeight, startFontSize) {
+                const words = text.split(/\s+/).filter(Boolean);
+                if (!words.length) return { lines: [], fontSize: 12, lineHeight: 14 };
+
+                let fontSize = startFontSize;
+                while (fontSize >= 9) {
+                    ctx.font = `italic 700 ${fontSize}px "Comic Neue", "Inter", sans-serif`;
+                    const lineHeight = Math.round(fontSize * 1.18);
+                    const lines = [];
+                    let currentLine = '';
+
+                    let wordTooWide = false;
+                    for (const word of words) {
+                        if (ctx.measureText(word).width > maxWidth) {
+                            wordTooWide = true;
+                            break;
+                        }
+                        const testLine = currentLine ? currentLine + ' ' + word : word;
+                        if (ctx.measureText(testLine).width <= maxWidth) {
+                            currentLine = testLine;
+                        } else {
+                            if (currentLine) lines.push(currentLine);
+                            currentLine = word;
+                        }
+                    }
+                    if (currentLine) lines.push(currentLine);
+
+                    if (!wordTooWide && lines.length * lineHeight <= maxHeight) {
+                        return { lines, fontSize, lineHeight };
+                    }
+                    fontSize -= 1;
+                }
+
+                fontSize = 9;
+                ctx.font = `italic 700 ${fontSize}px "Comic Neue", "Inter", sans-serif`;
+                const lineHeight = 11;
+                const lines = [];
+                let currentLine = '';
+                for (const word of words) {
+                    const testLine = currentLine ? currentLine + ' ' + word : word;
+                    if (ctx.measureText(testLine).width <= maxWidth) {
+                        currentLine = testLine;
+                    } else {
+                        if (currentLine) lines.push(currentLine);
+                        currentLine = word;
+                    }
+                }
+                if (currentLine) lines.push(currentLine);
+                return { lines, fontSize, lineHeight };
+            }
+
+            function renderBlocksToCanvas(imgElement, canvasElement, blocks) {
+                return new Promise((resolve) => {
+                    const render = () => {
+                        const natW = imgElement.naturalWidth || 600;
+                        const natH = imgElement.naturalHeight || 420;
+                        canvasElement.width = natW;
+                        canvasElement.height = natH;
+                        const ctx = canvasElement.getContext('2d');
+                        ctx.drawImage(imgElement, 0, 0, natW, natH);
+
+                        for (const block of blocks) {
+                            if (!block.box_2d || block.box_2d.length !== 4 || !block.uz) continue;
+
+                            const [ymin, xmin, ymax, xmax] = block.box_2d;
+                            const pad = 3;
+                            const x = Math.max(0, (xmin / 1000) * natW - pad);
+                            const y = Math.max(0, (ymin / 1000) * natH - pad);
+                            const w = Math.min(natW - x, ((xmax - xmin) / 1000) * natW + pad * 2);
+                            const h = Math.min(natH - y, ((ymax - ymin) / 1000) * natH + pad * 2);
+
+                            if (w < 8 || h < 8) continue;
+
+                            const sampled = sampleBubbleBackgroundColor(ctx, x, y, w, h, block.bg_color);
+
+                            ctx.save();
+                            ctx.fillStyle = sampled.bg;
+                            const radius = Math.min(12, w * 0.16, h * 0.16);
+                            ctx.beginPath();
+                            if (ctx.roundRect) ctx.roundRect(x, y, w, h, radius);
+                            else ctx.rect(x, y, w, h);
+                            ctx.fill();
+
+                            const innerW = w * 0.92;
+                            const innerH = h * 0.92;
+                            const initialSize = Math.max(11, Math.min(34, Math.floor(h * 0.34)));
+                            const { lines, fontSize, lineHeight } = wrapTextToFit(
+                                ctx,
+                                String(block.uz).toUpperCase(),
+                                innerW,
+                                innerH,
+                                initialSize
+                            );
+
+                            ctx.font = `italic 700 ${fontSize}px "Comic Neue", "Inter", sans-serif`;
+                            ctx.fillStyle = block.text_color || (sampled.isDark ? '#F9FAFB' : '#111827');
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = 'middle';
+
+                            const totalTextHeight = lines.length * lineHeight;
+                            const centerX = x + w / 2;
+                            let startY = y + (h - totalTextHeight) / 2 + lineHeight / 2;
+
+                            for (const line of lines) {
+                                ctx.fillText(line, centerX, startY);
+                                startY += lineHeight;
+                            }
+                            ctx.restore();
+                        }
+                        resolve();
+                    };
+
+                    if (imgElement.complete && imgElement.naturalWidth > 0) render();
+                    else imgElement.onload = render;
+                });
+            }
+
+            async function analyzeImageWithGemini(base64, mime) {
+                const prompt = `You are a professional comic/manga/document in-image translator into Uzbek (Latin script).
+Detect every speech bubble or text block in the image/page and return its exact bounding box so the translated text can be rendered directly inside replacing the original text.
+
+For EACH text block return:
+- "orig": exact original text inside that bubble/region
+- "uz": natural, conversational Uzbek (Latin) translation in UPPERCASE (concise so it fits inside)
+- "box_2d": [ymin, xmin, ymax, xmax] normalized coordinates from 0 to 1000 tightly covering the text
+- "bg_color": hex background color (e.g. "#ffffff" or "#1e293b")
+- "text_color": hex text color contrasting with bg_color
+
+Return ONLY a valid JSON array of objects, no markdown:
+[{"orig":"HELLO WORLD","uz":"SALOM DUNYO","box_2d":[120,100,260,520],"bg_color":"#ffffff","text_color":"#111827"}]`;
+
+                const raw = await callGemini(prompt, [{ inline_data: { mime_type: mime, data: base64 } }]);
+                const cleaned = raw.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/i, '').trim();
+                try {
+                    const blocks = JSON.parse(cleaned);
+                    if (!Array.isArray(blocks)) throw new Error("not array");
+                    return blocks;
+                } catch (e) {
+                    return [{ orig: "(OCR)", uz: cleaned || "Matn ajratib bo‘lmadi", box_2d: [50, 50, 200, 950], bg_color: "#ffffff", text_color: "#111827" }];
+                }
+            }
+
+            // ============================================================
+            // ==== 2. IMAGE & COMIC OCR WORKSPACE + SAMPLE IMAGES ========
+            // ============================================================
+            const uploadState = document.getElementById('ocr-upload-state');
+            const workspaceState = document.getElementById('ocr-workspace-state');
+            const zoomWrapper = document.getElementById('ocr-zoom-wrapper');
+            const translatedZoomWrapper = document.getElementById('ocr-translated-zoom-wrapper');
+            const previewImg = document.getElementById('ocr-preview-img');
+            const translatedCanvas = document.getElementById('ocr-translated-canvas');
+            const scanBeam = document.getElementById('ocr-scan-beam');
+            const statusBadge = document.getElementById('ocr-status-badge');
+            const overlayContent = document.getElementById('ocr-overlay-content');
+            const textPanel = document.getElementById('ocr-text-panel');
+            const sourceLabelEl = document.getElementById('ocr-source-label');
+
+            const viewImageBtn = document.getElementById('view-image-btn');
+            const viewOverlayBtn = document.getElementById('view-overlay-btn');
+            const viewTextBtn = document.getElementById('view-text-btn');
+            const translatedImagePanel = document.getElementById('ocr-translated-image-panel');
+            const overlayPanel = document.getElementById('ocr-overlay-panel');
+
+            let zoomLevel = 1;
+            let lastOcrBlocks = [];
+            let lastOcrText = '';
+            let currentFileForRescan = null;
+            let currentDataUrlForRescan = '';
+
+            // Rich Visual SVG Thumbnails & Full Sample Images
+            const sampleAssets = {
+                menu: {
+                    label: "Restoran menyusi (namuna)",
+                    svg: `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420">
+            <defs>
+              <linearGradient id="bgMenu" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1e1b4b"/>
+                <stop offset="100%" stop-color="#0f172a"/>
+              </linearGradient>
+            </defs>
+            <rect width="600" height="420" fill="url(#bgMenu)"/>
+            <rect x="28" y="24" width="544" height="372" rx="18" fill="none" stroke="#f59e0b" stroke-width="2" stroke-opacity="0.6"/>
+            <text x="300" y="68" text-anchor="middle" fill="#fbbf24" font-family="Georgia, serif" font-size="22" font-weight="bold" letter-spacing="3">ROYAL BISTRO MENU</text>
+            <line x1="140" y1="84" x2="460" y2="84" stroke="#f59e0b" stroke-opacity="0.4"/>
+            <rect x="54" y="106" width="492" height="92" rx="12" fill="#ffffff"/>
+            <text x="300" y="145" text-anchor="middle" fill="#111827" font-family="sans-serif" font-size="16" font-weight="bold">CHEF'S MORNING SPECIAL — AVOCADO TOAST</text>
+            <text x="300" y="172" text-anchor="middle" fill="#4b5563" font-family="sans-serif" font-size="13">POACHED EGGS, SOURDOUGH &amp; HERBS — $14</text>
+            <rect x="54" y="230" width="492" height="92" rx="12" fill="#ffffff"/>
+            <text x="300" y="269" text-anchor="middle" fill="#111827" font-family="sans-serif" font-size="16" font-weight="bold">FRESHLY ROASTED ESPRESSO &amp; OAT LATTE</text>
+            <text x="300" y="296" text-anchor="middle" fill="#4b5563" font-family="sans-serif" font-size="13">ORGANIC ETHIOPIAN BEANS — $5</text>
+          </svg>`,
+                    blocks: [
+                        { orig: "CHEF'S MORNING SPECIAL — AVOCADO TOAST", uz: "OSHPAZNING MAXSUS TAOMI — AVOKADOLI TOST", box_2d: [255, 95, 465, 905], bg_color: "#ffffff", text_color: "#111827" },
+                        { orig: "FRESHLY ROASTED ESPRESSO & OAT LATTE", uz: "YANGI QOVURILGAN ESPRESSO VA LATTE", box_2d: [550, 95, 760, 905], bg_color: "#ffffff", text_color: "#111827" }
+                    ]
+                },
+                comic: {
+                    label: "Komiks sahifasi (namuna)",
+                    svg: `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420">
+            <rect width="600" height="420" fill="#312e81"/>
+            <polygon points="0,0 320,0 260,420 0,420" fill="#4338ca"/>
+            <circle cx="460" cy="310" r="85" fill="#06b6d4" fill-opacity="0.25"/>
+            <rect x="44" y="42" width="290" height="96" rx="28" fill="#ffffff" stroke="#111827" stroke-width="3"/>
+            <polygon points="150,138 175,168 190,138" fill="#ffffff"/>
+            <text x="189" y="84" text-anchor="middle" fill="#111827" font-family="Comic Sans MS, sans-serif" font-size="15" font-weight="bold">WE MUST REACH THE</text>
+            <text x="189" y="108" text-anchor="middle" fill="#111827" font-family="Comic Sans MS, sans-serif" font-size="15" font-weight="bold">PORTAL BEFORE DAWN!</text>
+            <rect x="240" y="220" width="315" height="96" rx="28" fill="#fef08a" stroke="#111827" stroke-width="3"/>
+            <text x="397" y="262" text-anchor="middle" fill="#111827" font-family="Comic Sans MS, sans-serif" font-size="15" font-weight="bold">DON'T WORRY, THE AI</text>
+            <text x="397" y="286" text-anchor="middle" fill="#111827" font-family="Comic Sans MS, sans-serif" font-size="15" font-weight="bold">SHIELD IS READY!</text>
+          </svg>`,
+                    blocks: [
+                        { orig: "WE MUST REACH THE PORTAL BEFORE DAWN!", uz: "TONG OTGUNCHA PORTALGA YETIB BORISHIMIZ KERAK!", box_2d: [105, 80, 320, 550], bg_color: "#ffffff", text_color: "#111827" },
+                        { orig: "DON'T WORRY, THE AI SHIELD IS READY!", uz: "XAVOTIR OLMA, AI QALQONI TAYYOR!", box_2d: [530, 405, 745, 920], bg_color: "#fef08a", text_color: "#111827" }
+                    ]
+                },
+                book: {
+                    label: "Ilmiy kitob sahifasi (namuna)",
+                    svg: `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420" viewBox="0 0 600 420">
+            <rect width="600" height="420" fill="#f8fafc"/>
+            <rect x="24" y="24" width="552" height="372" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+            <rect x="52" y="54" width="496" height="86" rx="8" fill="#eef2ff"/>
+            <text x="300" y="92" text-anchor="middle" fill="#1e1b4b" font-family="sans-serif" font-size="15" font-weight="bold">FIGURE 4.2: NEURAL ATTENTION WEIGHTS</text>
+            <text x="300" y="116" text-anchor="middle" fill="#3730a3" font-family="sans-serif" font-size="13">DISTRIBUTE CONTEXT ACROSS TOKENS</text>
+            <circle cx="180" cy="210" r="24" fill="#4f46e5"/>
+            <circle cx="300" cy="210" r="24" fill="#06b6d4"/>
+            <circle cx="420" cy="210" r="24" fill="#7c3aed"/>
+            <line x1="204" y1="210" x2="276" y2="210" stroke="#64748b" stroke-width="3"/>
+            <line x1="324" y1="210" x2="396" y2="210" stroke="#64748b" stroke-width="3"/>
+            <rect x="52" y="268" width="496" height="92" rx="8" fill="#f1f5f9"/>
+            <text x="300" y="308" text-anchor="middle" fill="#0f172a" font-family="sans-serif" font-size="14" font-weight="bold">ENABLES ACCURATE TRANSLATION OF</text>
+            <text x="300" y="332" text-anchor="middle" fill="#0f172a" font-family="sans-serif" font-size="14" font-weight="bold">COMPLEX SCIENTIFIC IDIOMS.</text>
+          </svg>`,
+                    blocks: [
+                        { orig: "FIGURE 4.2: NEURAL ATTENTION WEIGHTS DISTRIBUTE CONTEXT", uz: "4.2-RASM: NEYRON DIQQAT VAZNLARI KONTEKSTNI TAQSIMLAYDI", box_2d: [130, 90, 330, 910], bg_color: "#eef2ff", text_color: "#1e1b4b" },
+                        { orig: "ENABLES ACCURATE TRANSLATION OF COMPLEX SCIENTIFIC IDIOMS.", uz: "MURAKKAB ILMIY IBORALARNI ANIQ TARJIMA QILISH IMKONINI BERADI.", box_2d: [640, 90, 855, 910], bg_color: "#f1f5f9", text_color: "#0f172a" }
+                    ]
+                }
+            };
+
+            function svgToDataUrl(svgStr) {
+                return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgStr.trim());
+            }
+
+            // Populate sample thumbnail images on load
+            Object.keys(sampleAssets).forEach(key => {
+                const imgEl = document.getElementById('thumb-sample-' + key);
+                if (imgEl) {
+                    imgEl.src = svgToDataUrl(sampleAssets[key].svg);
+                }
+            });
+
+            function renderOcrResult(blocks) {
+                lastOcrBlocks = blocks;
+                renderBlocksToCanvas(previewImg, translatedCanvas, blocks);
+
+                overlayContent.innerHTML = blocks.map(b => `
+          <div class="p-3.5 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+            <div class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mb-1">${escapeHtml(b.orig || '')}</div>
+            <div class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface uppercase font-bold">${escapeHtml(b.uz || '')}</div>
+          </div>
+        `).join('');
+
+                lastOcrText = blocks.map(b => b.uz || '').join('\n\n');
+                textPanel.textContent = lastOcrText;
+            }
+
+            function startOcrScan(base64, mime) {
+                scanBeam.hidden = false;
+                statusBadge.textContent = "Tarjima qilinmoqda...";
+                statusBadge.className = "px-2.5 py-0.5 rounded-full bg-warning/15 text-warning font-label text-label-sm";
+                overlayContent.innerHTML = '<div class="h-6 w-3/4 rounded bg-light-surface-container-high animate-pulse"></div>';
+                textPanel.textContent = "Rasm ichidagi matnlar tarjima qilinmoqda...";
+                renderBlocksToCanvas(previewImg, translatedCanvas, []);
+
+                (async () => {
+                    try {
+                        const resultBlocks = await analyzeImageWithGemini(base64, mime);
+                        scanBeam.hidden = true;
+                        statusBadge.textContent = "Tayyor";
+                        statusBadge.className = "px-2.5 py-0.5 rounded-full bg-success/15 text-success font-label text-label-sm";
+                        renderOcrResult(resultBlocks);
+                    } catch (err) {
+                        scanBeam.hidden = true;
+                        statusBadge.textContent = "Xato";
+                        statusBadge.className = "px-2.5 py-0.5 rounded-full bg-light-error/15 text-light-error font-label text-label-sm";
+                        textPanel.textContent = "OCR xatosi: " + (err.message || String(err));
+                        showToast("OCR xatosi", 'error');
+                    }
+                })();
+            }
+
+            function openImageWorkspace(imgSrc, label, blocks, useGemini, file) {
+                uploadState.hidden = true;
+                workspaceState.hidden = false;
+                if (imgSrc) {
+                    previewImg.src = imgSrc;
+                    currentDataUrlForRescan = imgSrc;
+                }
+                sourceLabelEl.textContent = label;
+                zoomLevel = 1;
+                zoomWrapper.style.transform = 'scale(1)';
+                translatedZoomWrapper.style.transform = 'scale(1)';
+
+                if (useGemini && file) {
+                    currentFileForRescan = file;
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                        const res = String(reader.result);
+                        startOcrScan(res.split(',')[1], file.type || 'image/jpeg');
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    currentFileForRescan = null;
+                    scanBeam.hidden = false;
+                    statusBadge.textContent = "Tarjima qilinmoqda...";
+                    statusBadge.className = "px-2.5 py-0.5 rounded-full bg-warning/15 text-warning font-label text-label-sm";
+                    setTimeout(() => {
+                        scanBeam.hidden = true;
+                        statusBadge.textContent = "Tayyor";
+                        statusBadge.className = "px-2.5 py-0.5 rounded-full bg-success/15 text-success font-label text-label-sm";
+                        renderOcrResult(blocks || []);
+                    }, 450);
+                }
+            }
+
+            document.querySelectorAll('.sample-trigger').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const item = sampleAssets[btn.dataset.sample];
+                    if (item) {
+                        const dataUri = svgToDataUrl(item.svg);
+                        openImageWorkspace(dataUri, item.label, item.blocks, false, null);
+                    }
+                });
+            });
+
+            function handleImageFile(file) {
+                if (!file) return;
+                if (!file.type.startsWith('image/')) {
+                    showToast("Bu bo‘lim faqat rasm qabul qiladi. PDF uchun pastdagi PDF bo‘limidan foydalaning.", 'error');
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    openImageWorkspace(ev.target.result, file.name, null, true, file);
+                };
+                reader.readAsDataURL(file);
+            }
+
+            document.getElementById('file-upload-input').addEventListener('change', (e) => {
+                handleImageFile(e.target.files[0]);
+                e.target.value = '';
+            });
+            document.getElementById('camera-upload-input').addEventListener('change', (e) => {
+                handleImageFile(e.target.files[0]);
+                e.target.value = '';
+            });
+
+            uploadState.addEventListener('dragover', (e) => { e.preventDefault(); uploadState.classList.add('border-brand-indigo'); });
+            uploadState.addEventListener('dragleave', () => uploadState.classList.remove('border-brand-indigo'));
+            uploadState.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadState.classList.remove('border-brand-indigo');
+                if (e.dataTransfer.files.length) {
+                    const f = e.dataTransfer.files[0];
+                    if (f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf')) {
+                        handlePdfFile(f);
+                        document.getElementById('pdf-translator').scrollIntoView({ behavior: 'smooth' });
+                    } else {
+                        handleImageFile(f);
+                    }
+                }
+            });
+
+            document.getElementById('load-url-btn').addEventListener('click', () => {
+                const url = document.getElementById('image-url-input').value.trim();
+                if (!url || !/^https?:\/\//i.test(url)) { showToast("To‘g‘ri rasm URL kiriting", 'error'); return; }
+                uploadState.hidden = true;
+                workspaceState.hidden = false;
+                previewImg.src = url;
+                sourceLabelEl.textContent = "URL orqali rasm";
+                scanBeam.hidden = false;
+                statusBadge.textContent = "Yuklanmoqda...";
+                (async () => {
+                    try {
+                        const resp = await fetch(url);
+                        if (!resp.ok) throw new Error("Yuklab bo‘lmadi");
+                        const blob = await resp.blob();
+                        const dataUrl = await new Promise((res) => {
+                            const r = new FileReader();
+                            r.onload = () => res(String(r.result));
+                            r.readAsDataURL(blob);
+                        });
+                        previewImg.src = dataUrl;
+                        currentDataUrlForRescan = dataUrl;
+                        startOcrScan(dataUrl.split(',')[1], blob.type || 'image/jpeg');
+                    } catch (err) {
+                        scanBeam.hidden = true;
+                        statusBadge.textContent = "Xato";
+                        showToast("Rasm havolasini yuklab bo‘lmadi (CORS)", 'error');
+                    }
+                })();
+            });
+
+            const activeTabClass = 'min-h-[34px] px-3 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface font-label text-label-sm shadow-sm';
+            const inactiveTabClass = 'min-h-[34px] px-3 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm';
+
+            function setOcrView(mode) {
+                translatedImagePanel.hidden = mode !== 'image';
+                overlayPanel.hidden = mode !== 'overlay';
+                textPanel.hidden = mode !== 'text';
+                viewImageBtn.className = mode === 'image' ? activeTabClass : inactiveTabClass;
+                viewOverlayBtn.className = mode === 'overlay' ? activeTabClass : inactiveTabClass;
+                viewTextBtn.className = mode === 'text' ? activeTabClass : inactiveTabClass;
+            }
+
+            viewImageBtn.addEventListener('click', () => setOcrView('image'));
+            viewOverlayBtn.addEventListener('click', () => setOcrView('overlay'));
+            viewTextBtn.addEventListener('click', () => setOcrView('text'));
+
+            document.getElementById('zoom-in-btn').addEventListener('click', () => {
+                zoomLevel = Math.min(zoomLevel + 0.2, 2);
+                zoomWrapper.style.transform = `scale(${zoomLevel})`;
+                translatedZoomWrapper.style.transform = `scale(${zoomLevel})`;
+            });
+            document.getElementById('zoom-out-btn').addEventListener('click', () => {
+                zoomLevel = Math.max(zoomLevel - 0.2, 0.8);
+                zoomWrapper.style.transform = `scale(${zoomLevel})`;
+                translatedZoomWrapper.style.transform = `scale(${zoomLevel})`;
+            });
+            document.getElementById('reset-ocr-btn').addEventListener('click', () => {
+                workspaceState.hidden = true;
+                uploadState.hidden = false;
+                previewImg.src = '';
+                setOcrView('image');
+            });
+            document.getElementById('rescan-btn').addEventListener('click', () => {
+                if (currentFileForRescan) {
+                    openImageWorkspace(previewImg.src, sourceLabelEl.textContent, null, true, currentFileForRescan);
+                } else if (lastOcrBlocks.length) {
+                    openImageWorkspace(previewImg.src, sourceLabelEl.textContent, lastOcrBlocks, false, null);
+                }
+            });
+            document.getElementById('copy-ocr-btn').addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(lastOcrText || textPanel.textContent);
+                    showToast("Matn nusxalandi!", 'success');
+                } catch (e) { }
+            });
+            document.getElementById('download-img-btn').addEventListener('click', () => {
+                if (!translatedCanvas || !translatedCanvas.width) return;
+                const a = document.createElement('a');
+                a.href = translatedCanvas.toDataURL('image/png');
+                a.download = 'tarjima_rasm.png';
+                a.click();
+                showToast("Rasm yuklab olindi!", 'success');
+            });
+
+            // ============================================================
+            // ==== 3. DEDICATED PDF TRANSLATOR SECTION (< > NAVIGATION) ==
+            // ============================================================
+            const pdfUploadState = document.getElementById('pdf-upload-state');
+            const pdfWorkspaceState = document.getElementById('pdf-workspace-state');
+            const pdfFileTitle = document.getElementById('pdf-file-title');
+            const pdfPageCounter = document.getElementById('pdf-page-counter');
+            const pdfStatusBadge = document.getElementById('pdf-status-badge');
+            const pdfPageImg = document.getElementById('pdf-page-img');
+            const pdfTranslatedCanvas = document.getElementById('pdf-translated-canvas');
+            const pdfScanBeam = document.getElementById('pdf-scan-beam');
+            const pdfCanvasWrapper = document.getElementById('pdf-canvas-wrapper');
+            const pdfTextWrapper = document.getElementById('pdf-text-wrapper');
+            const pdfModeCanvasBtn = document.getElementById('pdf-mode-canvas');
+            const pdfModeTextBtn = document.getElementById('pdf-mode-text');
+
+            const prevBtns = [document.getElementById('pdf-prev-arrow'), document.getElementById('pdf-float-prev')];
+            const nextBtns = [document.getElementById('pdf-next-arrow'), document.getElementById('pdf-float-next')];
+
+            let pdfDocInstance = null;
+            let pdfPagesData = []; // { dataUrl, blocks, text, translated }
+            let pdfCurrentIdx = 0;
+            let pdfTotalPages = 0;
+            let isSamplePdfMode = false;
+
+            function syncPdfNavButtons() {
+                pdfPageCounter.textContent = `${pdfCurrentIdx + 1} / ${pdfTotalPages}`;
+                const atStart = pdfCurrentIdx <= 0;
+                const atEnd = pdfCurrentIdx >= pdfTotalPages - 1;
+                prevBtns.forEach(b => { b.disabled = atStart; });
+                nextBtns.forEach(b => { b.disabled = atEnd; });
+            }
+
+            async function renderSinglePdfPage(pdf, pageNum) {
+                const page = await pdf.getPage(pageNum);
+                const viewport = page.getViewport({ scale: 1.5 });
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = viewport.width;
+                canvas.height = viewport.height;
+                await page.render({ canvasContext: ctx, viewport }).promise;
+                return canvas.toDataURL('image/jpeg', 0.9);
+            }
+
+            async function displayPdfPage(idx) {
+                if (idx < 0 || idx >= pdfTotalPages) return;
+                pdfCurrentIdx = idx;
+                syncPdfNavButtons();
+
+                // Lazy render page if not yet rendered from PDF.js
+                if (!pdfPagesData[idx] && pdfDocInstance) {
+                    pdfStatusBadge.textContent = "Sahifa ochilmoqda...";
+                    pdfStatusBadge.className = "px-3 py-1 rounded-full bg-warning/15 text-warning font-label text-label-sm";
+                    const dataUrl = await renderSinglePdfPage(pdfDocInstance, idx + 1);
+                    pdfPagesData[idx] = { dataUrl, blocks: null, text: '', translated: false };
+                }
+
+                const pageObj = pdfPagesData[idx];
+                pdfPageImg.src = pageObj.dataUrl;
+
+                if (pageObj.translated && pageObj.blocks) {
+                    pdfScanBeam.hidden = true;
+                    pdfStatusBadge.textContent = "Tayyor";
+                    pdfStatusBadge.className = "px-3 py-1 rounded-full bg-success/15 text-success font-label text-label-sm";
+                    renderBlocksToCanvas(pdfPageImg, pdfTranslatedCanvas, pageObj.blocks);
+                    pdfTextWrapper.textContent = pageObj.text;
+                    return;
+                }
+
+                // Translate this page with Gemini
+                pdfScanBeam.hidden = false;
+                pdfStatusBadge.textContent = `${idx + 1}-sahifa tarjima qilinmoqda...`;
+                pdfStatusBadge.className = "px-3 py-1 rounded-full bg-warning/15 text-warning font-label text-label-sm";
+                renderBlocksToCanvas(pdfPageImg, pdfTranslatedCanvas, []);
+                pdfTextWrapper.textContent = "Tarjima qilinmoqda...";
+
+                try {
+                    const base64 = pageObj.dataUrl.split(',')[1];
+                    const blocks = await analyzeImageWithGemini(base64, 'image/jpeg');
+                    pageObj.blocks = blocks;
+                    pageObj.text = blocks.map(b => b.uz || '').join('\n\n');
+                    pageObj.translated = true;
+
+                    if (pdfCurrentIdx === idx) {
+                        pdfScanBeam.hidden = true;
+                        pdfStatusBadge.textContent = "Tayyor";
+                        pdfStatusBadge.className = "px-3 py-1 rounded-full bg-success/15 text-success font-label text-label-sm";
+                        renderBlocksToCanvas(pdfPageImg, pdfTranslatedCanvas, blocks);
+                        pdfTextWrapper.textContent = pageObj.text;
+                    }
+                } catch (err) {
+                    if (pdfCurrentIdx === idx) {
+                        pdfScanBeam.hidden = true;
+                        pdfStatusBadge.textContent = "Xato";
+                        pdfStatusBadge.className = "px-3 py-1 rounded-full bg-light-error/15 text-light-error font-label text-label-sm";
+                        pdfTextWrapper.textContent = "Xatolik: " + (err.message || err);
+                    }
+                }
+            }
+
+            async function handlePdfFile(file) {
+                if (!file) return;
+                if (!window.pdfjsLib) {
+                    showToast("PDF kutubxonasi yuklanmadi", 'error');
+                    return;
+                }
+                try {
+                    isSamplePdfMode = false;
+                    pdfUploadState.hidden = true;
+                    pdfWorkspaceState.hidden = false;
+                    pdfFileTitle.textContent = file.name;
+                    pdfStatusBadge.textContent = "PDF yuklanmoqda...";
+
+                    const arrayBuffer = await file.arrayBuffer();
+                    pdfDocInstance = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+                    pdfTotalPages = pdfDocInstance.numPages;
+                    pdfPagesData = new Array(pdfTotalPages).fill(null);
+                    pdfCurrentIdx = 0;
+
+                    showToast(`PDF ochildi: ${pdfTotalPages} sahifa`);
+                    await displayPdfPage(0);
+                } catch (err) {
+                    showToast("PDF ochishda xatolik: " + (err.message || err), 'error');
+                }
+            }
+
+            document.getElementById('pdf-only-input').addEventListener('change', (e) => {
+                handlePdfFile(e.target.files[0]);
+                e.target.value = '';
+            });
+
+            // Sample Multi-page PDF Demo (< > works smoothly)
+            document.getElementById('try-sample-pdf-btn').addEventListener('click', () => {
+                isSamplePdfMode = true;
+                pdfDocInstance = null;
+                pdfUploadState.hidden = true;
+                pdfWorkspaceState.hidden = false;
+                pdfFileTitle.textContent = "Shartnoma_Namuna.pdf";
+
+                const p1Svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420">
+          <rect width="600" height="420" fill="#ffffff"/>
+          <rect x="30" y="30" width="540" height="360" fill="none" stroke="#94a3b8" stroke-width="2"/>
+          <rect x="60" y="65" width="480" height="75" rx="8" fill="#f1f5f9"/>
+          <text x="300" y="108" text-anchor="middle" fill="#0f172a" font-family="sans-serif" font-size="16" font-weight="bold">ДОГОВОР № 104-А О ПРЕДОСТАВЛЕНИИ УСЛУГ</text>
+          <rect x="60" y="185" width="480" height="90" rx="8" fill="#f1f5f9"/>
+          <text x="300" y="235" text-anchor="middle" fill="#0f172a" font-family="sans-serif" font-size="15" font-weight="bold">1. ИСПОЛНИТЕЛЬ ОБЯЗУЕТСЯ ВЫПОЛНИТЬ ПЕРЕВОД.</text>
+        </svg>`;
+
+                const p2Svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="420">
+          <rect width="600" height="420" fill="#ffffff"/>
+          <rect x="30" y="30" width="540" height="360" fill="none" stroke="#94a3b8" stroke-width="2"/>
+          <rect x="60" y="65" width="480" height="75" rx="8" fill="#eef2ff"/>
+          <text x="300" y="108" text-anchor="middle" fill="#1e1b4b" font-family="sans-serif" font-size="16" font-weight="bold">2. СТОИМОСТЬ И ПОРЯДОК ОПЛАТЫ (СТР. 2)</text>
+          <rect x="60" y="185" width="480" height="90" rx="8" fill="#eef2ff"/>
+          <text x="300" y="235" text-anchor="middle" fill="#1e1b4b" font-family="sans-serif" font-size="15" font-weight="bold">ОПЛАТА ПРОИЗВОДИТСЯ В ТЕЧЕНИЕ 5 РАБОЧИХ ДНЕЙ.</text>
+        </svg>`;
+
+                pdfPagesData = [
+                    {
+                        dataUrl: "data:image/svg+xml;utf8," + encodeURIComponent(p1Svg),
+                        blocks: [
+                            { orig: "ДОГОВОР № 104-А О ПРЕДОСТАВЛЕНИИ УСЛУГ", uz: "XIZMATLAR KO‘RSATISH TO‘G‘RISIDA 104-A SHARTNOMA", box_2d: [155, 100, 335, 900], bg_color: "#f1f5f9", text_color: "#0f172a" },
+                            { orig: "1. ИСПОЛНИТЕЛЬ ОБЯЗУЕТСЯ ВЫПОЛНИТЬ ПЕРЕВОД.", uz: "1. IJROCHI TARJIMANI O‘Z VAQTIDA BAJARISH MAJBURIYATINI OLADI.", box_2d: [440, 100, 655, 900], bg_color: "#f1f5f9", text_color: "#0f172a" }
+                        ],
+                        text: "XIZMATLAR KO‘RSATISH TO‘G‘RISIDA 104-A SHARTNOMA\n\n1. IJROCHI TARJIMANI O‘Z VAQTIDA BAJARISH MAJBURIYATINI OLADI.",
+                        translated: true
+                    },
+                    {
+                        dataUrl: "data:image/svg+xml;utf8," + encodeURIComponent(p2Svg),
+                        blocks: [
+                            { orig: "2. СТОИМОСТЬ И ПОРЯДОК ОПЛАТЫ (СТР. 2)", uz: "2. XIZMAT NARXI VA TO‘LOV TARTIBI (2-SAHIFA)", box_2d: [155, 100, 335, 900], bg_color: "#eef2ff", text_color: "#1e1b4b" },
+                            { orig: "ОПЛАТА ПРОИЗВОДИТСЯ В ТЕЧЕНИЕ 5 РАБОЧИХ ДНЕЙ.", uz: "TO‘LOV 5 ISH KUNI ICHIDA AMALGA OSHIRILADI.", box_2d: [440, 100, 655, 900], bg_color: "#eef2ff", text_color: "#1e1b4b" }
+                        ],
+                        text: "2. XIZMAT NARXI VA TO‘LOV TARTIBI (2-SAHIFA)\n\nTO‘LOV 5 ISH KUNI ICHIDA AMALGA OSHIRILADI.",
+                        translated: true
+                    }
+                ];
+                pdfTotalPages = 2;
+                displayPdfPage(0);
+            });
+
+            prevBtns.forEach(btn => btn.addEventListener('click', () => {
+                if (pdfCurrentIdx > 0) displayPdfPage(pdfCurrentIdx - 1);
+            }));
+            nextBtns.forEach(btn => btn.addEventListener('click', () => {
+                if (pdfCurrentIdx < pdfTotalPages - 1) displayPdfPage(pdfCurrentIdx + 1);
+            }));
+
+            pdfModeCanvasBtn.addEventListener('click', () => {
+                pdfCanvasWrapper.hidden = false;
+                pdfTextWrapper.hidden = true;
+                pdfModeCanvasBtn.className = 'px-3 py-1 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface font-label text-label-sm shadow-sm';
+                pdfModeTextBtn.className = 'px-3 py-1 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm';
+            });
+            pdfModeTextBtn.addEventListener('click', () => {
+                pdfCanvasWrapper.hidden = true;
+                pdfTextWrapper.hidden = false;
+                pdfModeTextBtn.className = 'px-3 py-1 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-highest text-light-on-surface dark:text-dark-on-surface font-label text-label-sm shadow-sm';
+                pdfModeCanvasBtn.className = 'px-3 py-1 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm';
+            });
+
+            document.getElementById('pdf-reset-btn').addEventListener('click', () => {
+                pdfWorkspaceState.hidden = true;
+                pdfUploadState.hidden = false;
+                pdfDocInstance = null;
+                pdfPagesData = [];
+            });
+
+            document.getElementById('pdf-copy-btn').addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(pdfTextWrapper.textContent);
+                    showToast("PDF sahifa matni nusxalandi!", 'success');
+                } catch (e) { }
+            });
+
+            document.getElementById('pdf-download-btn').addEventListener('click', () => {
+                if (!pdfTranslatedCanvas || !pdfTranslatedCanvas.width) return;
+                const a = document.createElement('a');
+                a.href = pdfTranslatedCanvas.toDataURL('image/png');
+                a.download = `pdf_sahifa_${pdfCurrentIdx + 1}.png`;
+                a.click();
+                showToast("Sahifa yuklab olindi!", 'success');
+            });
+
+            // ============================================================
+            // ==== 4. PRACTICAL PHRASEBOOK & TEMPLATES SECTION ===========
+            // ============================================================
+            const phraseData = {
+                daily: [
+                    { title: "Salomlashish va hol-ahvol", en: "Good morning! How have you been lately?", uz: "Xayrli tong! So‘nggi paytlarda ahvollaringiz qalay?" },
+                    { title: "Minnatdorchilik bildirish", en: "I really appreciate your time and assistance.", uz: "Vaqtingiz va yordamingiz uchun chin dildan minnatdorman." },
+                    { title: "Uchrashuv belgilash", en: "Are you available for a quick meeting tomorrow at 3 PM?", uz: "Ertaga soat 15:00 da qisqa uchrashuvga vaqtingiz bormi?" }
+                ],
+                travel: [
+                    { title: "Aeroport va ro‘yxatdan o‘tish", en: "Where is the check-in counter for international flights?", uz: "Xalqaro reyslar uchun ro‘yxatdan o‘tish joyi qayerda?" },
+                    { title: "Mehmonxona band qilish", en: "I have a reservation under my name for three nights.", uz: "Mening nomimga uch kechaga xona band qilingan." },
+                    { title: "Yo‘l so‘rash", en: "Could you please show me the way to the nearest metro station?", uz: "Eng yaqin metro bekatiga boradigan yo‘lni ko‘rsata olasizmi?" }
+                ],
+                it: [
+                    { title: "Xatolik haqida xabar", en: "The API request failed due to an invalid authentication token.", uz: "Noto‘g‘ri autentifikatsiya tokeni sababli API so‘rovi amalga oshmadi." },
+                    { title: "Kod tekshiruvi (Pull Request)", en: "Please review the latest commit and merge it into the main branch.", uz: "Iltimos, oxirgi o‘zgarishni ko‘rib chiqing va asosiy tarmoqqa birlashtiring." },
+                    { title: "Loyiha muddati", en: "We will deploy the updated frontend build to production tonight.", uz: "Yangilangan frontend versiyasini bugun kechqurun ishga tushiramiz." }
+                ],
+                business: [
+                    { title: "Hamkorlik taklifi", en: "We would like to discuss a potential partnership with your company.", uz: "Kompaniyangiz bilan hamkorlik imkoniyatlarini muhokama qilmoqchimiz." },
+                    { title: "Tijorat taklifi yuborish", en: "Please find attached our detailed proposal and pricing list.", uz: "Ilovada batafsil tijorat taklifimiz va narxlar ro‘yxati keltirilgan." },
+                    { title: "Shartnoma tasdig‘i", en: "Kindly confirm receipt of the signed agreement at your earliest convenience.", uz: "Imzolangan shartnomani olganingizni imkon qadar tezroq tasdiqlang." }
+                ]
+            };
+
+            const phraseGrid = document.getElementById('phrase-cards-grid');
+            function renderPhraseCards(category) {
+                const items = phraseData[category] || phraseData.daily;
+                phraseGrid.innerHTML = items.map(item => `
+          <article class="card-hover-fx rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-brand-indigo dark:text-dark-primary">${escapeHtml(item.title)}</span>
+              <p class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface">${escapeHtml(item.en)}</p>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">${escapeHtml(item.uz)}</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30">
+              <button type="button" data-use-phrase="${escapeHtml(item.en)}"
+                class="use-phrase-btn btn-glow-outline inline-flex items-center gap-1 min-h-[34px] px-3 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-sm hover:text-brand-indigo">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">translate</span>
+                <span>Tarjimonga o‘tkazish</span>
+              </button>
+              <button type="button" data-copy-phrase="${escapeHtml(item.en)}"
+                class="copy-phrase-btn w-8 h-8 rounded-full hover:bg-light-surface-container dark:hover:bg-dark-surface-container flex items-center justify-center text-light-on-surface-variant" aria-label="Nusxa olish">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+              </button>
+            </div>
+          </article>
+        `).join('');
+
+                phraseGrid.querySelectorAll('.use-phrase-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        sourceInput.value = btn.dataset.usePhrase;
+                        updateCounter();
+                        runTranslation();
+                        document.getElementById('translator').scrollIntoView({ behavior: 'smooth' });
+                    });
+                });
+                phraseGrid.querySelectorAll('.copy-phrase-btn').forEach(btn => {
+                    btn.addEventListener('click', async () => {
+                        try {
+                            await navigator.clipboard.writeText(btn.dataset.copyPhrase);
+                            showToast("Ibora nusxalandi!", 'success');
+                        } catch (e) { }
+                    });
+                });
+            }
+
+            document.querySelectorAll('.phrase-cat-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.phrase-cat-btn').forEach(b => {
+                        b.className = 'phrase-cat-btn btn-glow-outline min-h-[36px] px-3.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm';
+                    });
+                    btn.className = 'phrase-cat-btn btn-glow-outline min-h-[36px] px-3.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm';
+                    renderPhraseCards(btn.dataset.phraseCat);
+                });
+            });
+            renderPhraseCards('daily');
+
+            // ==== Keyboard Shortcuts (including Left/Right for PDF) ====
+            document.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                    e.preventDefault();
+                    runTranslation();
+                }
+                if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 's') {
+                    e.preventDefault();
+                    swapLanguages();
+                }
+                if (e.key === 'Escape') {
+                    document.getElementById('history-drawer').hidden = true;
+                    document.getElementById('api-modal').hidden = true;
+                }
+                // Left / Right arrow keys for PDF pages when not typing in inputs
+                if (!pdfWorkspaceState.hidden && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+                    if (e.key === 'ArrowLeft' && pdfCurrentIdx > 0) {
+                        displayPdfPage(pdfCurrentIdx - 1);
+                    } else if (e.key === 'ArrowRight' && pdfCurrentIdx < pdfTotalPages - 1) {
+                        displayPdfPage(pdfCurrentIdx + 1);
+                    }
+                }
+            });
+
+            // ==== Global Paste Handler ====
+            document.addEventListener('paste', (e) => {
+                const items = e.clipboardData?.items || [];
+                for (const item of items) {
+                    if (item.type.startsWith('image/')) {
+                        const file = item.getAsFile();
+                        handleImageFile(file);
+                        document.getElementById('image-ocr').scrollIntoView({ behavior: 'smooth' });
+                        showToast("Skrinshot joylashtirildi!");
+                        return;
+                    }
+                }
+            });
+
+            // ==== History drawer & API modal ====
+            const historyDrawer = document.getElementById('history-drawer');
+            document.getElementById('open-history-btn').addEventListener('click', () => historyDrawer.hidden = false);
+            document.getElementById('open-history-nav').addEventListener('click', () => historyDrawer.hidden = false);
+            document.getElementById('close-history-btn').addEventListener('click', () => historyDrawer.hidden = true);
+            document.getElementById('clear-history-btn').addEventListener('click', () => {
+                if (confirm("Tarixni tozalashni tasdiqlaysizmi?")) {
+                    historyItems = [];
+                    safeSet('tarjimon_history', '[]');
+                    renderHistory();
+                    showToast("Tarix tozalandi", 'success');
+                }
+            });
+
+            const apiModal = document.getElementById('api-modal');
+            document.getElementById('open-api-modal').addEventListener('click', () => {
+                const input = document.getElementById('gemini-key-input');
+                input.value = safeGet('tarjimon_gemini_key', '') || '';
+                apiModal.hidden = false;
+                setTimeout(() => input.focus(), 50);
+            });
+            document.getElementById('close-api-modal').addEventListener('click', () => apiModal.hidden = true);
+            document.getElementById('save-api-key-btn').addEventListener('click', () => {
+                const key = document.getElementById('gemini-key-input').value.trim();
+                safeSet('tarjimon_gemini_key', key);
+                showToast(key ? "Gemini API kaliti saqlandi!" : "API kaliti tozalandi", 'success');
+                apiModal.hidden = true;
+            });
+
+            function applyUnifiedBackground() {
+                const isDark = htmlEl.classList.contains('dark');
+                document.body.style.backgroundImage = isDark
+                    ? 'radial-gradient(circle at 15% 12%, rgba(99, 102, 241, 0.22), transparent 45%), radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.16), transparent 45%), linear-gradient(180deg, #0B1020 0%, #111833 100%)'
+                    : 'radial-gradient(circle at 12% 10%, rgba(79, 70, 229, 0.14), transparent 42%), radial-gradient(circle at 88% 18%, rgba(6, 182, 212, 0.14), transparent 45%), linear-gradient(180deg, #F8FAFC 0%, #EEF2FF 100%)';
+                document.body.style.backgroundAttachment = 'fixed';
+            }
+
+            const origApplyTheme = applyTheme;
+            applyTheme = function (mode) {
+                origApplyTheme(mode);
+                applyUnifiedBackground();
+            };
+            applyUnifiedBackground();
+
+            // >25MB file notification & smooth handling
+            function notifyLargeFileIfNeeded(file) {
+                if (!file || typeof file.size !== 'number') return;
+                const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
+                if (file.size > 25 * 1024 * 1024) {
+                    showToast(`Katta fayl (${sizeMb} MB, >25 MB) qabul qilindi — ishlanmoqda...`, 'success');
+                }
+            }
+
+            const prevHandleImageFile = handleImageFile;
+            handleImageFile = function (file) {
+                if (!file) return;
+                notifyLargeFileIfNeeded(file);
+                prevHandleImageFile(file);
+            };
+
+            const prevHandlePdfFile = handlePdfFile;
+            handlePdfFile = async function (file) {
+                if (!file) return;
+                notifyLargeFileIfNeeded(file);
+                await prevHandlePdfFile(file);
+            };
+
+            // Drag and drop on PDF upload zone as well
+            pdfUploadState.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                pdfUploadState.classList.add('border-brand-indigo', 'scale-[1.01]');
+            });
+            pdfUploadState.addEventListener('dragleave', () => {
+                pdfUploadState.classList.remove('border-brand-indigo', 'scale-[1.01]');
+            });
+            pdfUploadState.addEventListener('drop', async (e) => {
+                e.preventDefault();
+                pdfUploadState.classList.remove('border-brand-indigo', 'scale-[1.01]');
+                if (e.dataTransfer.files && e.dataTransfer.files.length) {
+                    const f = e.dataTransfer.files[0];
+                    if (f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf')) {
+                        await handlePdfFile(f);
+                    } else if (f.type.startsWith('image/')) {
+                        handleImageFile(f);
+                        document.getElementById('image-ocr').scrollIntoView({ behavior: 'smooth' });
+                    } else {
+                        showToast("Faqat .PDF yoki rasm faylini tashlang", 'error');
+                    }
+                }
+            });
+
+            // Global drag & drop anywhere on page
+            window.addEventListener('dragover', (e) => {
+                e.preventDefault();
+            });
+            window.addEventListener('drop', async (e) => {
+                if (e.defaultPrevented) return;
+                e.preventDefault();
+                const files = e.dataTransfer?.files;
+                if (!files || !files.length) return;
+                const f = files[0];
+                if (f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf')) {
+                    await handlePdfFile(f);
+                    document.getElementById('pdf-translator').scrollIntoView({ behavior: 'smooth' });
+                } else if (f.type.startsWith('image/')) {
+                    handleImageFile(f);
+                    document.getElementById('image-ocr').scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+
+
+
+            updateCounter();
+            setTimeout(() => {
+                if (sourceInput.value.trim()) runTranslation();
+            }, 300);
+        })();
+    </script>
+
+</body>
+
+</html>
